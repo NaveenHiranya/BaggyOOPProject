@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.baggyoopproject.Models;
 
 /**
@@ -70,7 +66,6 @@ public class TrackingRecord {
         this.flightNumber = null;
         this.airlineName = null;
     }
-
 
     public String getTrackingID() { return trackingID; }
     public String getBaggageTagNumber() { return baggageTagNumber; }

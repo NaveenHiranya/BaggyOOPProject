@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.baggyoopproject.Models;
 
 /**
@@ -41,17 +37,17 @@ public class Person {
     public String getPassengerID() {
         return passengerID;
     }
-    
+
     public String getAccountStatus() {
         return accountStatus;
     }
-    
+
     public void setAccountStatus(String status){
         this.accountStatus = status;
     }
 
     public void setPassengerID(String passengerID) {
-        
+
         this.passengerID = passengerID;
     }
 
@@ -110,7 +106,7 @@ public class Person {
     public void setPassword(String password) {
         this.password = password;
     }
-    
+
     public String GetName(){
         return firstName + " " + lastName;
     }
