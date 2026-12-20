@@ -1,5 +1,6 @@
 package com.mycompany.baggyoopproject;
 import com.mycompany.baggyoopproject.UI.MainFrame;
+
 /**
  *
  * @author navee
@@ -7,6 +8,7 @@ import com.mycompany.baggyoopproject.UI.MainFrame;
 public class BaggyOOPProject {
 
     public static void main(String[] args) {
+       
         MainFrame frame = new MainFrame();
         frame.setVisible(true);
     }

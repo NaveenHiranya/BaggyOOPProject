@@ -20,11 +20,13 @@ public class TrackingRecordDAO {
         String sql = """
             SELECT tr.trackingID, tr.baggageTagNumber, tr.updaterID,
                    tr.flightID, tr.timestamp, tr.status, tr.locationID,
-                   tr.remarks, l.locationName, f.flightNumber, a.airlineName
+                   tr.remarks, l.locationName, f.flightNumber, a.airlineName,
+                   p.contactNo AS updaterContact
             FROM TrackingRecord tr
             LEFT JOIN Location l ON tr.locationID = l.locationID
             LEFT JOIN Flight f ON tr.flightID = f.flightID
             LEFT JOIN Airline a ON f.airlineID = a.airlineID
+            LEFT JOIN Person p ON tr.updaterID = p.personID
             WHERE tr.baggageTagNumber = ?
             ORDER BY tr.timestamp DESC
             """;
@@ -48,7 +50,8 @@ public class TrackingRecordDAO {
                             result.getString("remarks"),
                             result.getString("locationName"),
                             result.getString("flightNumber"),
-                            result.getString("airlineName")
+                            result.getString("airlineName"),
+                            result.getString("updaterContact")
                     ));
                 }
             }

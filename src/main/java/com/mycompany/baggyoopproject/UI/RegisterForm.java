@@ -55,63 +55,63 @@ public class RegisterForm extends javax.swing.JPanel {
         setBackground(new java.awt.Color(29, 60, 63));
         setForeground(new java.awt.Color(255, 255, 255));
 
-        RegisterLabel.setFont(new java.awt.Font("Segoe UI", 1, 24));
+        RegisterLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         RegisterLabel.setForeground(new java.awt.Color(255, 255, 255));
         RegisterLabel.setText("Register");
 
-        FirstNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        FirstNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         FirstNameLabel.setForeground(new java.awt.Color(255, 255, 255));
         FirstNameLabel.setText("First Name");
 
-        LastNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        LastNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
-        LastNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        LastNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         LastNameLabel.setForeground(new java.awt.Color(255, 255, 255));
         LastNameLabel.setText("Last Name");
 
-        AddressTextField.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        AddressTextField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         AddressTextField.setBorder(null);
         AddressTextField.addActionListener(this::AddressTextFieldActionPerformed);
 
-        AddressLabel.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        AddressLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         AddressLabel.setForeground(new java.awt.Color(255, 255, 255));
         AddressLabel.setText("Address");
 
-        FirstNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        FirstNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
-        FirstNameLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        FirstNameLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         FirstNameLabel2.setForeground(new java.awt.Color(255, 255, 255));
         FirstNameLabel2.setText("Role:");
 
         EmployeeRadioButton.setBackground(new java.awt.Color(29, 60, 63));
         RoleRadioGroup.add(EmployeeRadioButton);
-        EmployeeRadioButton.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        EmployeeRadioButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         EmployeeRadioButton.setForeground(new java.awt.Color(255, 255, 255));
         EmployeeRadioButton.setText("Employee");
 
         PassengerRadioButton.setBackground(new java.awt.Color(29, 60, 63));
         RoleRadioGroup.add(PassengerRadioButton);
-        PassengerRadioButton.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        PassengerRadioButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         PassengerRadioButton.setForeground(new java.awt.Color(255, 255, 255));
         PassengerRadioButton.setText("Passenger");
 
-        ContactNumberLabel.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        ContactNumberLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         ContactNumberLabel.setForeground(new java.awt.Color(255, 255, 255));
         ContactNumberLabel.setText("Contact Number");
 
-        UserNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        UserNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         UserNameLabel.setForeground(new java.awt.Color(255, 255, 255));
         UserNameLabel.setText("User Name");
 
-        ContactNumberTextField.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        ContactNumberTextField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         ContactNumberTextField.setPreferredSize(new java.awt.Dimension(90, 22));
 
-        PasswordLabel.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        PasswordLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         PasswordLabel.setForeground(new java.awt.Color(255, 255, 255));
         PasswordLabel.setText("Password");
 
         RegisterBtn.setBackground(new java.awt.Color(0, 184, 144));
-        RegisterBtn.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        RegisterBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         RegisterBtn.setForeground(new java.awt.Color(255, 255, 255));
         RegisterBtn.setText("Register");
         RegisterBtn.addActionListener(this::RegisterBtnActionPerformed);
@@ -120,20 +120,19 @@ public class RegisterForm extends javax.swing.JPanel {
         ErrorShowLabel.setForeground(new java.awt.Color(255, 255, 255));
         ErrorShowLabel.setText("None");
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Have an account ?");
 
         jButton1.setBackground(new java.awt.Color(0, 184, 144));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Login");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        PasswordField.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        PasswordField.setText("jPasswordField1");
+        PasswordField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
-        UserNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        UserNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         UserNameTextField.setMinimumSize(new java.awt.Dimension(90, 22));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

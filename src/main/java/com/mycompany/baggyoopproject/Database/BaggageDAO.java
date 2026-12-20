@@ -139,6 +139,132 @@ public class BaggageDAO {
         }
     }
 
+    public String findBaggageInformation(String tagNumber) throws SQLException {
+        String sql = """
+            SELECT b.tagNumber,
+                   b.status AS baggageStatus,
+                   p.contactNo,
+                   l.locationName,
+                   l.locationCode,
+                   tr.status AS latestStatus,
+                   tr.timestamp AS latestTimestamp,
+                   f.flightNumber,
+                   a.airlineName,
+                   bf.sequenceNumber,
+                   destination.airportName AS destinationAirport,
+                   destination.city AS destinationCity,
+                   destination.country AS destinationCountry
+            FROM Baggage b
+            LEFT JOIN Passenger passenger ON passenger.passengerID = b.passengerID
+            LEFT JOIN Person p ON p.personID = passenger.personID
+            LEFT JOIN TrackingRecord tr ON tr.trackingID = (
+                SELECT latest.trackingID
+                FROM TrackingRecord latest
+                WHERE latest.baggageTagNumber = b.tagNumber
+                ORDER BY latest.timestamp DESC
+                LIMIT 1
+            )
+            LEFT JOIN Location l
+                ON l.locationID = COALESCE(tr.locationID, b.currentLocationID)
+            LEFT JOIN BaggageFlight bf ON bf.baggageTagNumber = b.tagNumber
+            LEFT JOIN Flight f ON f.flightID = bf.flightID
+            LEFT JOIN Airline a ON a.airlineID = f.airlineID
+            LEFT JOIN Airport destination
+                ON destination.airportID = f.arrivalAirportID
+               AND bf.sequenceNumber = (
+                   SELECT MAX(lastFlight.sequenceNumber)
+                   FROM BaggageFlight lastFlight
+                   WHERE lastFlight.baggageTagNumber = b.tagNumber
+               )
+            WHERE b.tagNumber = ?
+            ORDER BY bf.sequenceNumber ASC
+            """;
+
+        StringBuilder information = new StringBuilder();
+        String destination = "Not assigned";
+        String location = "Not recorded";
+        String passengerContact = "Not provided";
+        String lastStatus = "Not recorded";
+        String lastUpdatedAt = null;
+        boolean baggageFound = false;
+        boolean hasFlightSequence = false;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, tagNumber);
+
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    baggageFound = true;
+
+                    String destinationAirport = result.getString("destinationAirport");
+                    if (destinationAirport != null) {
+                        String city = result.getString("destinationCity");
+                        String country = result.getString("destinationCountry");
+                        destination = destinationAirport
+                                + (city == null || city.isBlank() ? "" : " — " + city)
+                                + (country == null || country.isBlank() ? "" : ", " + country);
+                    }
+
+                    String locationName = result.getString("locationName");
+                    String locationCode = result.getString("locationCode");
+                    if (locationName != null || locationCode != null) {
+                        location = locationName == null ? locationCode : locationName;
+                        if (locationName != null && locationCode != null
+                                && !locationCode.equals(locationName)) {
+                            location += " (" + locationCode + ")";
+                        }
+                    }
+
+                    String contact = result.getString("contactNo");
+                    if (contact != null && !contact.isBlank()) {
+                        passengerContact = contact;
+                    }
+
+                    String trackingStatus = result.getString("latestStatus");
+                    String baggageStatus = result.getString("baggageStatus");
+                    if (trackingStatus != null && !trackingStatus.isBlank()) {
+                        lastStatus = trackingStatus;
+                        lastUpdatedAt = result.getString("latestTimestamp");
+                    } else if (baggageStatus != null && !baggageStatus.isBlank()) {
+                        lastStatus = baggageStatus;
+                    }
+
+                    String flightNumber = result.getString("flightNumber");
+                    if (flightNumber != null && !flightNumber.isBlank()) {
+                        if (!hasFlightSequence) {
+                            information.append("Flight sequence:\n");
+                            hasFlightSequence = true;
+                        }
+                        String airline = result.getString("airlineName");
+                        Object sequenceNumber = result.getObject("sequenceNumber");
+                        information.append("  ")
+                                .append(sequenceNumber == null ? "?" : sequenceNumber)
+                                .append(". ")
+                                .append(airline == null || airline.isBlank()
+                                        ? flightNumber : airline + " — " + flightNumber)
+                                .append("\n");
+                    }
+                }
+            }
+        }
+
+        if (!baggageFound) {
+            return null;
+        }
+
+        String sequence = hasFlightSequence
+                ? information.toString() : "Flight sequence: Not assigned\n";
+        return "BAGGAGE INFORMATION\n"
+                + "Tag number: " + tagNumber + "\n"
+                + "Destination: " + destination + "\n"
+                + "Last updated location: " + location + "\n"
+                + sequence
+                + "Passenger contact: " + passengerContact + "\n"
+                + "Last updated status: " + lastStatus
+                + (lastUpdatedAt == null ? "" : " (" + lastUpdatedAt + ")");
+    }
+
     public boolean deleteBaggage(String tagNumber) throws SQLException {
 
         String deleteReports

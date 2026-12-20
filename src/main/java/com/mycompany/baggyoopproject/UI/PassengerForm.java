@@ -119,7 +119,7 @@ public class PassengerForm extends javax.swing.JPanel {
 
             if (dao.savePassenger(passenger)) {
                 javax.swing.JOptionPane.showMessageDialog(
-                        this, "Passenger registered. ID: " + passengerID
+                        this, "Passenger registered."
                 );
 
             }

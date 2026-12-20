@@ -22,57 +22,59 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         PassengerIDLabel = new javax.swing.JLabel();
-        WeightTextField = new javax.swing.JTextField();
+        WeightTextField = new RoundedTextField();
         StatusLabel = new javax.swing.JLabel();
-        PassengerIDTextField1 = new javax.swing.JTextField();
+        PassengerIDTextField1 = new RoundedTextField();
         WeightLabel = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         FlightsLabel = new javax.swing.JLabel();
-        FlightsAddBtn = new javax.swing.JButton();
+        FlightsAddBtn = new RoundedButton("");
         LocationsLabel = new javax.swing.JLabel();
-        FlightsTextField = new javax.swing.JTextField();
+        FlightsTextField = new RoundedTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        FlightTextArea = new javax.swing.JTextArea();
-        LocationTextField = new javax.swing.JTextField();
-        LocationAddBtn = new javax.swing.JButton();
+        FlightTextArea = new RoundedTextArea();
+        LocationTextField = new RoundedTextField();
+        LocationAddBtn = new RoundedButton("");
         SelectedLocationLabel = new javax.swing.JLabel();
-        SubmitBtn = new javax.swing.JButton();
+        SubmitBtn = new RoundedButton("");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
         jPanel1.setBackground(new java.awt.Color(29, 60, 63));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Register Baggage");
 
-        PassengerIDLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        PassengerIDLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         PassengerIDLabel.setForeground(new java.awt.Color(255, 255, 255));
         PassengerIDLabel.setText("Passenger ID");
 
-        StatusLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        StatusLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         StatusLabel.setForeground(new java.awt.Color(255, 255, 255));
         StatusLabel.setText("Status");
 
-        WeightLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        WeightLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         WeightLabel.setForeground(new java.awt.Color(255, 255, 255));
         WeightLabel.setText("Weight");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Registered" }));
 
-        FlightsLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        FlightsLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         FlightsLabel.setForeground(new java.awt.Color(255, 255, 255));
         FlightsLabel.setText("Flights");
 
-        FlightsAddBtn.setFont(new java.awt.Font("Segoe UI", 1, 10));
+        FlightsAddBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         FlightsAddBtn.setText("+");
         FlightsAddBtn.addActionListener(this::FlightsAddBtnActionPerformed);
 
-        LocationsLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        LocationsLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         LocationsLabel.setForeground(new java.awt.Color(255, 255, 255));
         LocationsLabel.setText("Location");
 
@@ -80,14 +82,17 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
         FlightTextArea.setRows(5);
         jScrollPane1.setViewportView(FlightTextArea);
 
-        LocationAddBtn.setFont(new java.awt.Font("Segoe UI", 1, 10));
+        LocationAddBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         LocationAddBtn.setText("+");
         LocationAddBtn.addActionListener(this::LocationAddBtnActionPerformed);
 
-        SelectedLocationLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        SelectedLocationLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         SelectedLocationLabel.setForeground(new java.awt.Color(255, 255, 255));
         SelectedLocationLabel.setText("Selected Location:");
 
+        SubmitBtn.setBackground(new java.awt.Color(0, 184, 144));
+        SubmitBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        SubmitBtn.setForeground(new java.awt.Color(255, 255, 255));
         SubmitBtn.setText("Register");
         SubmitBtn.addActionListener(this::SubmitBtnActionPerformed);
 
@@ -97,77 +102,76 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(SubmitBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(SelectedLocationLabel)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(LocationTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(LocationAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(LocationsLabel)
-                    .addComponent(FlightsLabel)
-                    .addComponent(StatusLabel)
-                    .addComponent(WeightLabel)
-                    .addComponent(PassengerIDLabel)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1)
-                    .addComponent(WeightTextField)
-                    .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(FlightsTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(FlightsAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(PassengerIDTextField1))
-                .addContainerGap(20, Short.MAX_VALUE))
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(FlightsTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(FlightsAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(SelectedLocationLabel)
+                            .addComponent(SubmitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(LocationTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(LocationAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(LocationsLabel)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(FlightsLabel)
+                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(StatusLabel)
+                            .addComponent(WeightTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(WeightLabel)
+                            .addComponent(PassengerIDTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(PassengerIDLabel))))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(6, 6, 6)
                 .addComponent(PassengerIDLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(12, 12, 12)
                 .addComponent(PassengerIDTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(12, 12, 12)
                 .addComponent(WeightLabel)
-                .addGap(18, 18, 18)
-                .addComponent(WeightTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(StatusLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(WeightTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(StatusLabel)
+                .addGap(6, 6, 6)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
                 .addComponent(FlightsLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(6, 6, 6)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(FlightsTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(FlightsAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(FlightsAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(6, 6, 6)
                 .addComponent(LocationsLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LocationTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(LocationAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(7, 7, 7)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(LocationAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(LocationTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
                 .addComponent(SelectedLocationLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(SubmitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34))
+                .addGap(12, 12, 12)
+                .addComponent(SubmitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.ipadx = 20;
+        gridBagConstraints.ipady = 34;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        getContentPane().add(jPanel1, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents

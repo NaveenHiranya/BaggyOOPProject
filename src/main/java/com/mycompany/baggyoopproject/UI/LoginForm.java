@@ -43,32 +43,31 @@ public class LoginForm extends javax.swing.JPanel {
         setBackground(new java.awt.Color(29, 60, 63));
         setForeground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Login");
 
-        PasswordLabel.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        PasswordLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         PasswordLabel.setForeground(new java.awt.Color(255, 255, 255));
         PasswordLabel.setText("Password");
 
-        UserNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        UserNameTextField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
-        UserNameLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        UserNameLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         UserNameLabel1.setForeground(new java.awt.Color(255, 255, 255));
         UserNameLabel1.setText("User Name");
 
-        PasswordField.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        PasswordField.setText("jPasswordField1");
+        PasswordField.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         PasswordField.addActionListener(this::PasswordFieldActionPerformed);
 
         RegisterBtn.setBackground(new java.awt.Color(0, 184, 144));
-        RegisterBtn.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        RegisterBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         RegisterBtn.setForeground(new java.awt.Color(255, 255, 255));
         RegisterBtn.setText("Register");
         RegisterBtn.addActionListener(this::RegisterBtnActionPerformed);
 
         LoginBtn.setBackground(new java.awt.Color(0, 184, 144));
-        LoginBtn.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        LoginBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         LoginBtn.setForeground(new java.awt.Color(255, 255, 255));
         LoginBtn.setText("Login");
         LoginBtn.addActionListener(this::LoginBtnActionPerformed);

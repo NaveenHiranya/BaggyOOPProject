@@ -17,6 +17,7 @@ public class TrackingRecord {
     private final String locationName;
     private final String flightNumber;
     private final String airlineName;
+    private final String updaterContact;
 
     public TrackingRecord(String trackingID, String baggageTagNumber,
                           String updaterID, String flightID, String timestamp,
@@ -32,13 +33,14 @@ public class TrackingRecord {
         this.locationName = null;
         this.flightNumber = null;
         this.airlineName = null;
+        this.updaterContact = null;
     }
 
     public TrackingRecord(String trackingID, String baggageTagNumber,
                           String updaterID, String flightID, String timestamp,
                           String status, String locationID, String remarks,
                           String locationName, String flightNumber,
-                          String airlineName) {
+                          String airlineName, String updaterContact) {
         this.trackingID = trackingID;
         this.baggageTagNumber = baggageTagNumber;
         this.updaterID = updaterID;
@@ -50,6 +52,7 @@ public class TrackingRecord {
         this.locationName = locationName;
         this.flightNumber = flightNumber;
         this.airlineName = airlineName;
+        this.updaterContact = updaterContact;
     }
     public TrackingRecord(String trackingID, String baggageTagNumber,
                           String updaterID, String flightID, 
@@ -65,6 +68,7 @@ public class TrackingRecord {
         this.locationName = null;
         this.flightNumber = null;
         this.airlineName = null;
+        this.updaterContact = null;
     }
 
     public String getTrackingID() { return trackingID; }
@@ -78,4 +82,5 @@ public class TrackingRecord {
     public String getLocationName() { return locationName; }
     public String getFlightNumber() { return flightNumber; }
     public String getAirlineName() { return airlineName; }
+    public String getUpdaterContact() { return updaterContact; }
 }

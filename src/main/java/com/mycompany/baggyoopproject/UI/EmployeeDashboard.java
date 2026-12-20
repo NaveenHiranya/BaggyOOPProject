@@ -526,45 +526,80 @@ import java.sql.*;
     private void openBaggageLookupFrame() {
         javax.swing.JFrame frame = new javax.swing.JFrame("Baggage Lookup");
         frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+        frame.setSize(980, 680);
 
-        javax.swing.JTextField tagField = new javax.swing.JTextField(15);
-        javax.swing.JButton searchButton = new javax.swing.JButton("Search");
+        java.awt.Color mainBackground = new java.awt.Color(0, 34, 41);
+        java.awt.Color cardBackground = new java.awt.Color(29, 60, 63);
+        java.awt.Color accent = new java.awt.Color(0, 255, 228);
 
-        javax.swing.JTextArea baggageArea = new javax.swing.JTextArea(5, 35);
-        baggageArea.setEditable(false);
+        javax.swing.JPanel content = new javax.swing.JPanel(new java.awt.BorderLayout(0, 20));
+        content.setBackground(mainBackground);
+        content.setBorder(javax.swing.BorderFactory.createEmptyBorder(26, 30, 30, 30));
 
-        javax.swing.JTextArea trackingArea = new javax.swing.JTextArea(10, 35);
-        trackingArea.setEditable(false);
-
-        javax.swing.JPanel searchPanel = new javax.swing.JPanel();
-        searchPanel.add(new javax.swing.JLabel("Tag number:"));
+        javax.swing.JTextField tagField = new javax.swing.JTextField(20);
+        tagField.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 15));
+        tagField.setBackground(java.awt.Color.WHITE);
+        tagField.setForeground(mainBackground);
+        tagField.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(190, 210, 210)),
+                javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)
+        ));
+        javax.swing.JButton searchButton = new RoundedButton("Search baggage");
+        searchButton.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        searchButton.setBackground(accent);
+        searchButton.setForeground(mainBackground);
+        searchButton.setFocusPainted(false);
+        javax.swing.JPanel searchPanel = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 0));
+        searchPanel.setBackground(cardBackground);
+        searchPanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(49, 86, 88)),
+                javax.swing.BorderFactory.createEmptyBorder(16, 18, 16, 18)
+        ));
+        javax.swing.JLabel tagLabel = new javax.swing.JLabel("Tag:");
+        tagLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        tagLabel.setForeground(java.awt.Color.WHITE);
+        searchPanel.add(tagLabel);
         searchPanel.add(tagField);
         searchPanel.add(searchButton);
 
-        javax.swing.JPanel resultPanel = new javax.swing.JPanel(
-                new java.awt.GridLayout(2, 1, 5, 5)
+        RoundedTextArea baggageArea = new RoundedTextArea();
+        baggageArea.setEditable(false);
+        baggageArea.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        baggageArea.setBackground(cardBackground);
+        baggageArea.setForeground(java.awt.Color.WHITE);
+        baggageArea.setText("Enter a baggage tag number above to view its details.");
+
+        RoundedTextArea trackingArea = new RoundedTextArea();
+        trackingArea.setEditable(false);
+        trackingArea.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        trackingArea.setBackground(cardBackground);
+        trackingArea.setForeground(java.awt.Color.WHITE);
+        trackingArea.setText("Tracking history will appear here after a search.");
+
+        javax.swing.JPanel baggagePanel = createTrackingSection(
+                "Baggage details", baggageArea, cardBackground
+        );
+        javax.swing.JPanel trackingPanel = createTrackingSection(
+                "Tracking history", trackingArea, cardBackground
         );
 
-        javax.swing.JPanel baggagePanel = new javax.swing.JPanel(
-                new java.awt.BorderLayout()
-        );
-        baggagePanel.add(new javax.swing.JLabel("Baggage details"), java.awt.BorderLayout.NORTH);
-        baggagePanel.add(new javax.swing.JScrollPane(baggageArea));
-
-        javax.swing.JPanel trackingPanel = new javax.swing.JPanel(
-                new java.awt.BorderLayout()
-        );
-        trackingPanel.add(new javax.swing.JLabel("Tracking history"), java.awt.BorderLayout.NORTH);
-        trackingPanel.add(new javax.swing.JScrollPane(trackingArea));
-
+        javax.swing.JPanel resultPanel = new javax.swing.JPanel(new java.awt.GridLayout(1, 2, 18, 0));
+        resultPanel.setOpaque(false);
         resultPanel.add(baggagePanel);
         resultPanel.add(trackingPanel);
+
+        javax.swing.JPanel center = new javax.swing.JPanel(new java.awt.BorderLayout(0, 18));
+        center.setOpaque(false);
+        center.add(searchPanel, java.awt.BorderLayout.NORTH);
+        center.add(resultPanel, java.awt.BorderLayout.CENTER);
+        content.add(center, java.awt.BorderLayout.CENTER);
 
         searchButton.addActionListener(event -> {
             String tagNumber = tagField.getText().trim();
 
             if (tagNumber.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(frame, "Enter a tag number.");
+                javax.swing.JOptionPane.showMessageDialog(frame, "Enter a baggage tag number.");
+                tagField.requestFocusInWindow();
                 return;
             }
 
@@ -593,14 +628,16 @@ import java.sql.*;
                 if (records.isEmpty()) {
                     trackingArea.setText("No tracking records found.");
                 } else {
+                    int eventNumber = 1;
                     for (TrackingRecord record : records) {
                         trackingArea.append(
-                                record.getTimestamp()
-                                + " | " + record.getStatus()
-                                + " | Location: " + record.getLocationID()
-                                + " | Flight: " + record.getFlightID()
-                                + " | " + record.getRemarks()
-                                + System.lineSeparator()
+                                String.format("UPDATE %02d%n", eventNumber++)
+                                + "Time: " + displayValue(record.getTimestamp()) + "\n"
+                                + "Status: " + displayValue(record.getStatus()) + "\n"
+                                + "Location: " + displayValue(record.getLocationName()) + "\n"
+                                + "Flight: " + getFlightDisplayName(record) + "\n"
+                                + "Updated by contact: " + displayValue(record.getUpdaterContact()) + "\n"
+                                + "Remarks: " + displayValue(record.getRemarks()) + "\n\n"
                         );
                     }
                 }
@@ -615,11 +652,47 @@ import java.sql.*;
             }
         });
 
-        frame.add(searchPanel, java.awt.BorderLayout.NORTH);
-        frame.add(resultPanel, java.awt.BorderLayout.CENTER);
-        frame.pack();
+        frame.setContentPane(content);
         frame.setLocationRelativeTo(this);
         frame.setVisible(true);
+    }
+
+    private String displayValue(String value) {
+        return value == null || value.isBlank() ? "—" : value;
+    }
+
+    private String getFlightDisplayName(TrackingRecord record) {
+        String airlineName = record.getAirlineName();
+        String flightNumber = record.getFlightNumber();
+
+        if (airlineName == null || airlineName.isBlank()) {
+            return displayValue(flightNumber);
+        }
+        if (flightNumber == null || flightNumber.isBlank()) {
+            return airlineName;
+        }
+        return airlineName + " " + flightNumber;
+    }
+
+    private javax.swing.JPanel createTrackingSection(
+            String heading, RoundedTextArea textArea, java.awt.Color cardBackground
+    ) {
+        javax.swing.JPanel section = new javax.swing.JPanel(new java.awt.BorderLayout(0, 12));
+        section.setBackground(cardBackground);
+        section.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(49, 86, 88)),
+                javax.swing.BorderFactory.createEmptyBorder(18, 18, 18, 18)
+        ));
+        javax.swing.JLabel label = new javax.swing.JLabel(heading);
+        label.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 17));
+        label.setForeground(java.awt.Color.WHITE);
+        javax.swing.JScrollPane scrollPane = new javax.swing.JScrollPane(textArea);
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+        scrollPane.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+        section.add(label, java.awt.BorderLayout.NORTH);
+        section.add(scrollPane, java.awt.BorderLayout.CENTER);
+        return section;
     }
 
     public void TrackBaggage() {
@@ -627,6 +700,7 @@ import java.sql.*;
     }
 
     private void LoadBody(Person person, Employee employee) {
+        RoleName.setText(employee.getRoleName());
         if (("Checking Staff").equals(employee.getRoleName())) {
 
             Body.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 10));
@@ -670,15 +744,17 @@ import java.sql.*;
             Body.revalidate();
             Body.repaint();
         } else if (("Customer Service").equals(employee.getRoleName())) {
-
-            Body.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 10));
             Body.removeAll();
-
+            Body.setBackground(new java.awt.Color(0, 34, 41));
+            Body.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 10));
             DashboardButtonCard card
                     = new DashboardButtonCard("Track Baggage", this::TrackBaggage);
-
             card.setPreferredSize(new java.awt.Dimension(251, 292));
             Body.add(card);
+            DashboardButtonCard reportsCard
+                    = new DashboardButtonCard("View Reports", this::ViewReports);
+            reportsCard.setPreferredSize(new java.awt.Dimension(251, 292));
+            Body.add(reportsCard);
             Body.revalidate();
             Body.repaint();
         } else if (("Administrator").equals(employee.getRoleName())) {
@@ -714,6 +790,7 @@ import java.sql.*;
         jPanel1 = new javax.swing.JPanel();
         header = new javax.swing.JPanel();
         Body = new javax.swing.JPanel();
+        RoleName = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -742,8 +819,12 @@ import java.sql.*;
         );
         BodyLayout.setVerticalGroup(
             BodyLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 357, Short.MAX_VALUE)
+            .addGap(0, 342, Short.MAX_VALUE)
         );
+
+        RoleName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        RoleName.setForeground(new java.awt.Color(255, 255, 255));
+        RoleName.setText("Role Name");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -753,14 +834,20 @@ import java.sql.*;
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(Body, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(RoleName, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addComponent(header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(7, 7, 7)
+                .addComponent(RoleName)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Body, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(217, Short.MAX_VALUE))
+                .addContainerGap(205, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -793,6 +880,7 @@ import java.sql.*;
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Body;
+    private javax.swing.JLabel RoleName;
     private javax.swing.JPanel header;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
