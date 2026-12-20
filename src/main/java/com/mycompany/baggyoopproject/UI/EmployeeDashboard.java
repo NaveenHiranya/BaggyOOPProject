@@ -661,6 +661,12 @@ import java.sql.*;
 
             card.setPreferredSize(new java.awt.Dimension(251, 292));
             Body.add(card);
+
+            DashboardButtonCard reportsCard
+                    = new DashboardButtonCard("View Reports", this::ViewReports);
+            reportsCard.setPreferredSize(new java.awt.Dimension(251, 292));
+            Body.add(reportsCard);
+
             Body.revalidate();
             Body.repaint();
         } else if (("Customer Service").equals(employee.getRoleName())) {
