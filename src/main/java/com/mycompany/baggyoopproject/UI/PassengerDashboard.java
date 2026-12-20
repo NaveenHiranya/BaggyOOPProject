@@ -8,6 +8,7 @@ import com.mycompany.baggyoopproject.Database.TrackingRecordDAO;
 import com.mycompany.baggyoopproject.Models.TrackingRecord;
 import com.mycompany.baggyoopproject.Database.LostBaggageReportDAO;
 import com.mycompany.baggyoopproject.Models.LostBaggageReport;
+import com.mycompany.baggyoopproject.Database.PassengerDAO;
 
 /**
  *
@@ -39,6 +40,14 @@ public class PassengerDashboard extends javax.swing.JFrame {
     }
 //tracking  card methods
     private void showTrackingHistory(Baggage bag) {
+        showTrackingHistory(bag, ViewTextArea, this);
+    }
+
+    private void showTrackingHistory(
+            Baggage bag,
+            javax.swing.JTextArea target,
+            java.awt.Component dialogParent
+    ) {
         try {
             java.util.List<TrackingRecord> records
                     = new TrackingRecordDAO()
@@ -47,7 +56,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
             StringBuilder history = new StringBuilder();
 
             if (records.isEmpty()) {
-                ViewTextArea.setText("TRACKING HISTORY\n"
+                target.setText("TRACKING HISTORY\n"
                         + "Baggage tag: " + bag.getTagNumber() + "\n\n"
                         + "No tracking updates have been recorded yet.");
                 return;
@@ -67,11 +76,11 @@ public class PassengerDashboard extends javax.swing.JFrame {
                         .append("  Remarks:        ").append(displayValue(record.getRemarks())).append("\n")
                         .append("\n");
             }
-            ViewTextArea.setText(history.toString());
+            target.setText(history.toString());
 
         } catch (java.sql.SQLException ex) {
             javax.swing.JOptionPane.showMessageDialog(
-                    this,
+                    dialogParent,
                     "Could not load tracking history: " + ex.getMessage(),
                     "Database error",
                     javax.swing.JOptionPane.ERROR_MESSAGE
@@ -96,8 +105,28 @@ public class PassengerDashboard extends javax.swing.JFrame {
 
     private void showBaggageDetails(Baggage bag) {
         selectedBaggage = bag;
+        showBaggageDetails(bag, ViewTextArea, ButtonBar, this, true);
+    }
 
-        ViewTextArea.setText(
+    private void showBaggageDetails(
+            Baggage bag,
+            javax.swing.JTextArea target,
+            javax.swing.JPanel actionBar,
+            java.awt.Component dialogParent,
+            boolean showReportButton
+    ) {
+        showBaggageDetails(bag, target, actionBar, dialogParent, showReportButton, () -> { });
+    }
+
+    private void showBaggageDetails(
+            Baggage bag,
+            javax.swing.JTextArea target,
+            javax.swing.JPanel actionBar,
+            java.awt.Component dialogParent,
+            boolean showReportButton,
+            Runnable afterRemoval
+    ) {
+        target.setText(
                 "Tag: " + bag.getTagNumber() + System.lineSeparator()
                 + "Passenger ID: " + bag.getPassengerID() + System.lineSeparator()
                 + "Weight: " + bag.getWeight() + " kg" + System.lineSeparator()
@@ -105,30 +134,39 @@ public class PassengerDashboard extends javax.swing.JFrame {
                 + "Location: " + bag.getLocationCode()
         );
 
-        ButtonBar.removeAll();
-        ButtonBar.setLayout(new java.awt.FlowLayout(
+        actionBar.removeAll();
+        actionBar.setLayout(new java.awt.FlowLayout(
                 java.awt.FlowLayout.LEFT, 10, 5
         ));
 
-        javax.swing.JButton reportButton = new RoundedButton("Report");
-        reportButton.setBackground(new java.awt.Color(0, 184, 144));
-
-        reportButton.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        reportButton.setForeground(new java.awt.Color(255, 255, 255));
-
-        reportButton.addActionListener(event -> reportLostBaggage(bag));
+        if (showReportButton) {
+            javax.swing.JButton reportButton = new RoundedButton("Report");
+            reportButton.setBackground(new java.awt.Color(0, 184, 144));
+            reportButton.setFont(new java.awt.Font("Segoe UI", 1, 14));
+            reportButton.setForeground(new java.awt.Color(255, 255, 255));
+            reportButton.addActionListener(event -> reportLostBaggage(bag));
+            actionBar.add(reportButton);
+        }
 
         javax.swing.JButton removeButton = new RoundedButton("Remove");
         removeButton.setBackground(new java.awt.Color(0, 184, 144));
-
         removeButton.setFont(new java.awt.Font("Segoe UI", 1, 14));
         removeButton.setForeground(new java.awt.Color(255, 255, 255));
-        removeButton.addActionListener(event -> removeBaggage(bag));
+        removeButton.addActionListener(event -> removeBaggage(
+                bag,
+                dialogParent,
+                () -> {
+                    target.setText("");
+                    actionBar.removeAll();
+                    actionBar.revalidate();
+                    actionBar.repaint();
+                    afterRemoval.run();
+                }
+        ));
 
-        ButtonBar.add(reportButton);
-        ButtonBar.add(removeButton);
-        ButtonBar.revalidate();
-        ButtonBar.repaint();
+        actionBar.add(removeButton);
+        actionBar.revalidate();
+        actionBar.repaint();
     }
 
     private void reportLostBaggage(Baggage bag) {
@@ -170,8 +208,19 @@ public class PassengerDashboard extends javax.swing.JFrame {
     }
 
     private void removeBaggage(Baggage bag) {
+        removeBaggage(bag, this, () -> {
+            ViewTextArea.setText("");
+            loadBaggageCards();
+        });
+    }
+
+    private void removeBaggage(
+            Baggage bag,
+            java.awt.Component dialogParent,
+            Runnable afterRemoval
+    ) {
         int answer = javax.swing.JOptionPane.showConfirmDialog(
-                this,
+                dialogParent,
                 "Remove baggage " + bag.getTagNumber() + "?",
                 "Confirm removal",
                 javax.swing.JOptionPane.YES_NO_OPTION
@@ -183,17 +232,127 @@ public class PassengerDashboard extends javax.swing.JFrame {
 
         try {
             if (new BaggageDAO().deleteBaggage(bag.getTagNumber())) {
-                ViewTextArea.setText("");
-                loadBaggageCards();
+                afterRemoval.run();
                 javax.swing.JOptionPane.showMessageDialog(
-                        this, "Baggage removed."
+                        dialogParent, "Baggage removed."
                 );
             }
         } catch (java.sql.SQLException ex) {
             javax.swing.JOptionPane.showMessageDialog(
-                    this, "Could not remove baggage: " + ex.getMessage()
+                    dialogParent, "Could not remove baggage: " + ex.getMessage()
             );
         }
+    }
+
+    public void showAllBaggages(Person person) {
+        javax.swing.JFrame frame = new javax.swing.JFrame("All Baggage");
+        frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+        frame.setSize(900, 700);
+        frame.setLocationRelativeTo(this);
+
+        java.awt.Color background = new java.awt.Color(0, 34, 41);
+        javax.swing.JPanel content = new javax.swing.JPanel(new java.awt.BorderLayout(12, 12));
+        content.setBackground(background);
+        content.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        javax.swing.JLabel heading = new javax.swing.JLabel("All Baggage");
+        heading.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
+        heading.setForeground(java.awt.Color.WHITE);
+        content.add(heading, java.awt.BorderLayout.NORTH);
+
+        javax.swing.JPanel cardsPanel = new javax.swing.JPanel(
+                new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 12)
+        );
+        cardsPanel.setBackground(background);
+
+        javax.swing.JScrollPane cardsScrollPane = new javax.swing.JScrollPane(cardsPanel);
+        cardsScrollPane.setBorder(null);
+        cardsScrollPane.getViewport().setBackground(background);
+        content.add(cardsScrollPane, java.awt.BorderLayout.CENTER);
+
+        javax.swing.JPanel detailsPanel = new javax.swing.JPanel(new java.awt.BorderLayout(8, 8));
+        detailsPanel.setBackground(background);
+        javax.swing.JTextArea detailsArea = new javax.swing.JTextArea(6, 40);
+        detailsArea.setEditable(false);
+        detailsArea.setLineWrap(true);
+        detailsArea.setWrapStyleWord(true);
+        detailsArea.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        detailsArea.setBackground(background);
+        detailsArea.setForeground(java.awt.Color.WHITE);
+        detailsArea.setText("Choose Track or View on a baggage card to see its details.");
+        javax.swing.JPanel actionBar = new javax.swing.JPanel(
+                new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 4)
+        );
+        actionBar.setBackground(background);
+        detailsPanel.add(new javax.swing.JScrollPane(detailsArea), java.awt.BorderLayout.CENTER);
+        detailsPanel.add(actionBar, java.awt.BorderLayout.SOUTH);
+        content.add(detailsPanel, java.awt.BorderLayout.SOUTH);
+
+        try {
+            Passenger passenger = new PassengerDAO().findByPersonID(person.getPassengerID());
+            if (passenger == null) {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "Passenger profile not found.",
+                        "Baggage error",
+                        javax.swing.JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            java.util.List<Baggage> bags = new BaggageDAO()
+                    .findAllByPassengerID(passenger.getPassengerID());
+
+            if (bags.isEmpty()) {
+                javax.swing.JLabel emptyLabel = new javax.swing.JLabel(
+                        "No baggage has been registered yet."
+                );
+                emptyLabel.setForeground(java.awt.Color.WHITE);
+                cardsPanel.add(emptyLabel);
+            } else {
+                for (Baggage bag : bags) {
+                    PassengerDashboardButtonCard[] cardHolder =
+                            new PassengerDashboardButtonCard[1];
+                    cardHolder[0] = new PassengerDashboardButtonCard(
+                            "Track",
+                            "View",
+                            bag.getTagNumber(),
+                            () -> {
+                                actionBar.removeAll();
+                                actionBar.revalidate();
+                                actionBar.repaint();
+                                showTrackingHistory(bag, detailsArea, frame);
+                            },
+                            () -> showBaggageDetails(
+                                    bag,
+                                    detailsArea,
+                                    actionBar,
+                                    frame,
+                                    false,
+                                    () -> {
+                                        cardsPanel.remove(cardHolder[0]);
+                                        cardsPanel.revalidate();
+                                        cardsPanel.repaint();
+                                    }
+                            )
+                    );
+                    PassengerDashboardButtonCard card = cardHolder[0];
+                    card.setPreferredSize(new java.awt.Dimension(251, 292));
+                    cardsPanel.add(card);
+                }
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Could not load baggage: " + ex.getMessage(),
+                    "Database error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        frame.setContentPane(content);
+        frame.setVisible(true);
     }
 
     private void viewBaggage(Baggage bag) {
@@ -217,11 +376,37 @@ public class PassengerDashboard extends javax.swing.JFrame {
     public void ShowReports(Passenger currentPassenger) {
         javax.swing.JFrame frame = new javax.swing.JFrame("My Lost Baggage Reports");
         frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+        frame.setSize(820, 640);
+        frame.setMinimumSize(new java.awt.Dimension(650, 480));
+        frame.setLocationRelativeTo(this);
+
+        java.awt.Color background = new java.awt.Color(0, 34, 41);
+        java.awt.Color cardBackground = new java.awt.Color(0, 52, 61);
+
+        javax.swing.JPanel content = new javax.swing.JPanel(new java.awt.BorderLayout(0, 16));
+        content.setBackground(background);
+        content.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 22, 20, 22));
+
+        javax.swing.JPanel headingPanel = new javax.swing.JPanel(
+                new java.awt.GridLayout(2, 1, 0, 4)
+        );
+        headingPanel.setOpaque(false);
+        javax.swing.JLabel heading = new javax.swing.JLabel("Lost Baggage Reports");
+        heading.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
+        heading.setForeground(java.awt.Color.WHITE);
+        javax.swing.JLabel subtitle = new javax.swing.JLabel(
+                "Review the status and details of your submitted reports."
+        );
+        subtitle.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        subtitle.setForeground(new java.awt.Color(190, 210, 213));
+        headingPanel.add(heading);
+        headingPanel.add(subtitle);
+        content.add(headingPanel, java.awt.BorderLayout.NORTH);
 
         javax.swing.JPanel listPanel = new javax.swing.JPanel();
-        listPanel.setLayout(new javax.swing.BoxLayout(
-                listPanel, javax.swing.BoxLayout.Y_AXIS
-        ));
+        listPanel.setLayout(new javax.swing.BoxLayout(listPanel, javax.swing.BoxLayout.Y_AXIS));
+        listPanel.setBackground(background);
+        listPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 2, 2, 2));
 
         try {
             java.util.List<LostBaggageReport> reports
@@ -230,44 +415,91 @@ public class PassengerDashboard extends javax.swing.JFrame {
                     );
 
             if (reports.isEmpty()) {
-                listPanel.add(new javax.swing.JLabel("You have no lost baggage reports."));
+                javax.swing.JPanel emptyPanel = new javax.swing.JPanel(
+                        new java.awt.GridBagLayout()
+                );
+                emptyPanel.setBackground(cardBackground);
+                emptyPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 20, 30, 20));
+                javax.swing.JLabel emptyLabel = new javax.swing.JLabel(
+                        "You have no lost baggage reports yet."
+                );
+                emptyLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 16));
+                emptyLabel.setForeground(java.awt.Color.WHITE);
+                emptyPanel.add(emptyLabel);
+                emptyPanel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+                listPanel.add(emptyPanel);
             } else {
-                String previousTag = null;
-
                 for (LostBaggageReport report : reports) {
-                    if (!report.getTagNumber().equals(previousTag)) {
-                        javax.swing.JLabel baggageHeading
-                                = new javax.swing.JLabel("Baggage: " + report.getTagNumber());
-                        baggageHeading.setFont(
-                                new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16)
-                        );
-                        listPanel.add(baggageHeading);
-                        previousTag = report.getTagNumber();
-                    }
-
                     String officer = report.getOfficerID() == null
-                            ? "Not assigned" : report.getOfficerID();
+                            ? "Unassigned" : report.getOfficerID();
 
                     String resolved = report.getResolvedDate() == null
-                            ? "Not resolved"
+                            ? "Pending"
                             : report.getResolvedDate().toString();
 
-                    javax.swing.JTextArea details = new javax.swing.JTextArea(
-                            "Report ID: " + report.getReportID() + "\n"
-                            + "Status: " + report.getStatus() + "\n"
-                            + "Reason: " + report.getReason() + "\n"
-                            + "Reported: " + report.getReportDate() + "\n"
-                            + "Officer: " + officer + "\n"
-                            + "Resolved: " + resolved
+                    javax.swing.JPanel reportCard = new javax.swing.JPanel(
+                            new java.awt.BorderLayout(0, 12)
                     );
-                    details.setEditable(false);
-                    details.setBackground(listPanel.getBackground());
-                    details.setBorder(javax.swing.BorderFactory.createEmptyBorder(
-                            5, 15, 12, 5
+                    reportCard.setBackground(cardBackground);
+                    reportCard.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                            javax.swing.BorderFactory.createLineBorder(
+                                    new java.awt.Color(35, 91, 98)
+                            ),
+                            javax.swing.BorderFactory.createEmptyBorder(15, 17, 15, 17)
                     ));
+                    reportCard.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+                    reportCard.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 230));
 
-                    listPanel.add(details);
-                    listPanel.add(new javax.swing.JSeparator());
+                    javax.swing.JPanel cardHeading = new javax.swing.JPanel(
+                            new java.awt.BorderLayout(12, 0)
+                    );
+                    cardHeading.setOpaque(false);
+                    javax.swing.JLabel baggageLabel = new javax.swing.JLabel(
+                            "Baggage " + report.getTagNumber()
+                    );
+                    baggageLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 17));
+                    baggageLabel.setForeground(java.awt.Color.WHITE);
+
+                    String statusText = report.getStatus() == null
+                            ? "Unknown" : report.getStatus();
+                    javax.swing.JLabel statusLabel = new javax.swing.JLabel(statusText);
+                    statusLabel.setOpaque(true);
+                    statusLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 5, 10));
+                    statusLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+                    statusLabel.setForeground(java.awt.Color.WHITE);
+                    statusLabel.setBackground("Resolved".equalsIgnoreCase(statusText)
+                            ? new java.awt.Color(0, 135, 105) : new java.awt.Color(168, 104, 25));
+                    cardHeading.add(baggageLabel, java.awt.BorderLayout.WEST);
+                    cardHeading.add(statusLabel, java.awt.BorderLayout.EAST);
+                    reportCard.add(cardHeading, java.awt.BorderLayout.NORTH);
+
+                    javax.swing.JPanel details = new javax.swing.JPanel(
+                            new java.awt.GridLayout(2, 2, 14, 8)
+                    );
+                    details.setOpaque(false);
+                    details.add(createReportInfoLabel("Report ID", report.getReportID()));
+                    details.add(createReportInfoLabel("Reported", report.getReportDate() == null
+                            ? "Date unavailable" : report.getReportDate().toString()));
+                    details.add(createReportInfoLabel("Assigned officer", officer));
+                    details.add(createReportInfoLabel("Resolved", resolved));
+                    reportCard.add(details, java.awt.BorderLayout.CENTER);
+
+                    javax.swing.JTextArea reason = new javax.swing.JTextArea(
+                            "Reason: " + (report.getReason() == null
+                                    ? "No reason provided" : report.getReason())
+                    );
+                    reason.setEditable(false);
+                    reason.setLineWrap(true);
+                    reason.setWrapStyleWord(true);
+                    reason.setRows(2);
+                    reason.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
+                    reason.setForeground(new java.awt.Color(215, 230, 232));
+                    reason.setBackground(cardBackground);
+                    reason.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 0, 0, 0));
+                    reportCard.add(reason, java.awt.BorderLayout.SOUTH);
+
+                    listPanel.add(reportCard);
+                    listPanel.add(javax.swing.Box.createVerticalStrut(12));
                 }
             }
 
@@ -282,10 +514,29 @@ public class PassengerDashboard extends javax.swing.JFrame {
             return;
         }
 
-        frame.add(new javax.swing.JScrollPane(listPanel));
-        frame.setSize(600, 500);
-        frame.setLocationRelativeTo(this);
+        javax.swing.JScrollPane scrollPane = new javax.swing.JScrollPane(listPanel);
+        scrollPane.setBorder(null);
+        scrollPane.getViewport().setBackground(background);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        content.add(scrollPane, java.awt.BorderLayout.CENTER);
+        frame.setContentPane(content);
         frame.setVisible(true);
+    }
+
+    private javax.swing.JPanel createReportInfoLabel(String label, String value) {
+        javax.swing.JPanel info = new javax.swing.JPanel(
+                new java.awt.GridLayout(2, 1, 0, 2)
+        );
+        info.setOpaque(false);
+        javax.swing.JLabel name = new javax.swing.JLabel(label.toUpperCase());
+        name.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 10));
+        name.setForeground(new java.awt.Color(145, 181, 185));
+        javax.swing.JLabel text = new javax.swing.JLabel(value == null ? "Unavailable" : value);
+        text.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
+        text.setForeground(java.awt.Color.WHITE);
+        info.add(name);
+        info.add(text);
+        return info;
     }
 
     private void loadBody() {
@@ -349,9 +600,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
 
                 showAllButton.setFont(new java.awt.Font("Segoe UI", 1, 14));
                 showAllButton.setForeground(new java.awt.Color(255, 255, 255));
-                showAllButton.addActionListener(event -> {
-                    // Implement later
-                });
+                showAllButton.addActionListener(event -> showAllBaggages(currentPerson));
 
                 showAllPannel.add(showAllButton);
             }
