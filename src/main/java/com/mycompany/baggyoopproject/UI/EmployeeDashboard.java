@@ -1,5 +1,5 @@
 package com.mycompany.baggyoopproject.UI;
-
+//incomeplete
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Models.Employee;
 import com.mycompany.baggyoopproject.Models.Baggage;
@@ -71,18 +71,15 @@ import java.sql.*;
 
             heading.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
 
-            javax.swing.JLabel subtitle = new javax.swing.JLabel(
-                    "Manage reports, assign officers and update investigation status."
-            );
-
-            subtitle.setForeground(java.awt.Color.GRAY);
+             
+ 
 
             javax.swing.JPanel header = new javax.swing.JPanel(
                     new java.awt.GridLayout(2, 1, 0, 5)
             );
 
             header.add(heading);
-            header.add(subtitle);
+
 
             mainPanel.add(header, java.awt.BorderLayout.NORTH);
 
@@ -207,7 +204,7 @@ import java.sql.*;
                     javax.swing.JButton updateButton
                             = new javax.swing.JButton("Update Report");
 
-                    updateButton.setFocusPainted(false);
+//                    updateButton.setFocusPainted(false);
 
                     updateButton.addActionListener(event -> {
 

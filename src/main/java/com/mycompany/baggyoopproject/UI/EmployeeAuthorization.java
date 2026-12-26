@@ -1,4 +1,5 @@
 package com.mycompany.baggyoopproject.UI;
+//done
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Database.DatabaseConnection;
 import java.sql.Connection;
@@ -136,7 +137,6 @@ public class EmployeeAuthorization extends javax.swing.JFrame {
                     this, "Invalid authorization details."
             );
         }
-
     }//GEN-LAST:event_SubmitBtnActionPerformed
 
     public static void main(String args[]) {

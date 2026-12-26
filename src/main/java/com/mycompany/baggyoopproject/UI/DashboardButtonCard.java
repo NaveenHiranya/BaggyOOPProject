@@ -1,4 +1,5 @@
 package com.mycompany.baggyoopproject.UI;
+//done
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -10,8 +11,8 @@ public class DashboardButtonCard extends javax.swing.JPanel {
 
     public DashboardButtonCard(String buttonName, Runnable activity) {
         initComponents();
-        setOpaque(false);
-        cardActivity(buttonName, activity);
+        setOpaque(false); //disable fill it's defaut color
+        cardActivity(buttonName, activity); //reusable btn (name and action sent as an parameters)
     }
 
     @SuppressWarnings("unchecked")
@@ -54,6 +55,7 @@ public class DashboardButtonCard extends javax.swing.JPanel {
                 .addGap(36, 36, 36))
         );
     }// </editor-fold>//GEN-END:initComponents
+    //rounded corner 
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();

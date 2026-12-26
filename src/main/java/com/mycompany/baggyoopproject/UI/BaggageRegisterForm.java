@@ -1,5 +1,5 @@
 package com.mycompany.baggyoopproject.UI;
-
+//done
 import com.mycompany.baggyoopproject.Database.FlightDAO;
 import com.mycompany.baggyoopproject.Models.Flight;
 import com.mycompany.baggyoopproject.Database.LocationDAO;
@@ -176,7 +176,7 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 private final java.util.List<Flight> selectedFlights
-            = new java.util.ArrayList<>();
+            = new java.util.ArrayList<>(); //variable to hold selected flights
     private void FlightsAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FlightsAddBtnActionPerformed
         String flightNumber = FlightsTextField.getText().trim();
 
