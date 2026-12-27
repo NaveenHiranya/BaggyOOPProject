@@ -342,12 +342,9 @@ public class PassengerDashboard extends javax.swing.JFrame {
                 }
             }
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Could not load baggage: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
             return;
         }
 

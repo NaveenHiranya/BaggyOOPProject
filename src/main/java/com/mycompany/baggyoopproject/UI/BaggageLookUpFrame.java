@@ -204,12 +204,9 @@ import com.mycompany.baggyoopproject.Models.TrackingRecord;
             }
 
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Database error: " + ex.getMessage(),
-                    "Search error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
     
     }//GEN-LAST:event_searchBtnActionPerformed

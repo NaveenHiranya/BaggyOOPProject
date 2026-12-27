@@ -124,12 +124,9 @@ public class EmployeeForm extends javax.swing.JPanel {
 
             mainFrame.showScreen("Employeedashboard", currentPerson, employee);
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Error: System Doesn't Responed" + ex.getMessage(), //add a error message hear.
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
     }//GEN-LAST:event_SubmitBtnActionPerformed
 

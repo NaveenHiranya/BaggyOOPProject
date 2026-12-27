@@ -1,6 +1,7 @@
 package com.mycompany.baggyoopproject.UI;
 //login form
 //done
+
 import com.mycompany.baggyoopproject.Database.PersonDAO;
 import com.mycompany.baggyoopproject.Database.EmployeeDAO;
 import com.mycompany.baggyoopproject.Database.PassengerDAO;
@@ -203,10 +204,9 @@ public class LoginForm extends javax.swing.JPanel {
             javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
 
         } catch (java.sql.SQLException ex) {
-
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Database error: " + ex.getMessage()
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
 
     }//GEN-LAST:event_LoginBtnActionPerformed

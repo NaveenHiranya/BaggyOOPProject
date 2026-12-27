@@ -126,7 +126,7 @@ public class PassengerBaggageRegisterFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Could not create passenger QR code: " + ex.getMessage(),
+                    "Could not create passenger QR code: " + ex.getMessage(),     //Work: Qr code exception handling
                     "QR code error",
                     javax.swing.JOptionPane.ERROR_MESSAGE
             );
