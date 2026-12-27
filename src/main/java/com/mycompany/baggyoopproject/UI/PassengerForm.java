@@ -1,5 +1,5 @@
 package com.mycompany.baggyoopproject.UI;
-
+//add data type checker + length
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Database.PassengerDAO;
 import com.mycompany.baggyoopproject.Models.Passenger;
