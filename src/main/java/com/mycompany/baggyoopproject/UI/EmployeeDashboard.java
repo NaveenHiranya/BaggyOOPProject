@@ -1,5 +1,5 @@
 package com.mycompany.baggyoopproject.UI;
-//incomeplete
+//partically done
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Models.Employee;
 import com.mycompany.baggyoopproject.Models.Baggage;
@@ -43,7 +43,7 @@ import java.sql.*;
             header.repaint();
         }
 
-        //Administrator 
+        //Administrator, service, handler
         public void openLostReportsFrame() {
 
             javax.swing.JFrame frame
@@ -79,7 +79,6 @@ import java.sql.*;
             );
 
             header.add(heading);
-
 
             mainPanel.add(header, java.awt.BorderLayout.NORTH);
 
