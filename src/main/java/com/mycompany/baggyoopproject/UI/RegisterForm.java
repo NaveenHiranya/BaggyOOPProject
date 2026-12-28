@@ -3,7 +3,7 @@ package com.mycompany.baggyoopproject.UI;
 import com.mycompany.baggyoopproject.Database.PersonIDGenerator;
 import com.mycompany.baggyoopproject.Database.PersonDAO;
 import com.mycompany.baggyoopproject.Models.Person;
-import com.mycompany.baggyoopproject.Exceptions.ValidationException;
+import com.mycompany.baggyoopproject.Exceptions.InputValidation;
 import java.awt.Dimension;
 import javax.swing.JPanel;
 import java.awt.Graphics;
@@ -275,49 +275,49 @@ public class RegisterForm extends javax.swing.JPanel {
                 String username,
                 String password,
                 String role
-        ) throws ValidationException {
+        ) throws InputValidation {
 
             // Check empty values
             if (firstName.isEmpty() || lastName.isEmpty()
                     || address.isEmpty() || contactNumber.isEmpty()
                     || username.isEmpty() || password.isEmpty()) {
 
-                throw new ValidationException("Please fill in all required fields.");
+                throw new InputValidation("Please fill in all required fields.");
             }
 
             // Check name data types
             if (!firstName.matches("[\\p{L} '-]+")) {
-                throw new ValidationException("First name must contain letters only.");
+                throw new InputValidation("First name must contain letters only.");
             }
 
             if (!lastName.matches("[\\p{L} '-]+")) {
-                throw new ValidationException("Last name must contain letters only.");
+                throw new InputValidation("Last name must contain letters only.");
             }
 
             // Check contact number data type
             if (!contactNumber.matches("\\+?[0-9]{7,15}")) {
-                throw new ValidationException(
+                throw new InputValidation(
                         "Contact number must contain 7-15 digits."
                 );
             }
 
             // Check username length
             if (username.length() < 4) {
-                throw new ValidationException(
+                throw new InputValidation(
                         "Username must contain at least 4 characters."
                 );
             }
 
             // Check password length
             if (password.length() < 8) {
-                throw new ValidationException(
+                throw new InputValidation(
                         "Password must contain at least 8 characters."
                 );
             }
 
             // Check role
             if (role == null || role.isEmpty()) {
-                throw new ValidationException("Please select a registration role.");
+                throw new InputValidation("Please select a registration role.");
             }
         }
     private void RegisterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterBtnActionPerformed
@@ -387,7 +387,7 @@ public class RegisterForm extends javax.swing.JPanel {
                 mainFrame.showScreen("EmployeeRegister", person);
             }
 
-        } catch (ValidationException e) {
+        } catch (InputValidation e) {
 
             javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
 
