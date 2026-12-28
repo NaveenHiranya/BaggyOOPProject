@@ -111,7 +111,7 @@ public class PassengerForm extends javax.swing.JPanel {
             PassengerDAO dao = new PassengerDAO();
 
             String passengerID = dao.generatePassengerID();
-            String personID = currentPerson.getPassengerID();
+            String personID = currentPerson.getPersonID();
 
             Passenger passenger = new Passenger(
                     passengerID, personID, passport, nationality

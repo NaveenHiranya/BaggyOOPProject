@@ -289,7 +289,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
         content.add(detailsPanel, java.awt.BorderLayout.SOUTH);
 
         try {
-            Passenger passenger = new PassengerDAO().findByPersonID(person.getPassengerID());
+            Passenger passenger = new PassengerDAO().findByPersonID(person.getPersonID());
             if (passenger == null) {
                 javax.swing.JOptionPane.showMessageDialog(
                         this,

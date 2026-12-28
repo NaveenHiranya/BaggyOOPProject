@@ -23,7 +23,7 @@ public class PersonDAO {
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
-            statement.setString(1, person.getPassengerID());
+            statement.setString(1, person.getPersonID());
             statement.setString(2, person.getUserName());
             statement.setString(3, passwordHash);
             statement.setString(4, person.GetName());
@@ -82,7 +82,7 @@ public class PersonDAO {
                 }
 
                 Person person = new Person();
-                person.setPassengerID(result.getString("personID"));
+                person.setPersonID(result.getString("personID"));
                 person.setUserName(result.getString("username"));
                 person.setPassword(result.getString("passwordHash"));
                 person.setAddress(result.getString("address"));
