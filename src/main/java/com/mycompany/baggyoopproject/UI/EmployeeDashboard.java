@@ -1,5 +1,6 @@
 package com.mycompany.baggyoopproject.UI;
 //partically done
+
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Models.Employee;
 import com.mycompany.baggyoopproject.Models.Baggage;
@@ -18,345 +19,340 @@ import java.sql.*;
  *
  * @author navee
  */
+public class EmployeeDashboard extends javax.swing.JFrame {
 
-    public class EmployeeDashboard extends javax.swing.JFrame {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EmployeeDashboard.class.getName());
 
-        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EmployeeDashboard.class.getName());
+    private final Person currentPerson;
+    private final Employee currentEmployee;
 
-        private final Person currentPerson;
-        private final Employee currentEmployee;
+    public EmployeeDashboard(Person person, Employee employee) {
+        initComponents();
+        this.currentPerson = person;
+        this.currentEmployee = employee;
+        loadHeader();
+        LoadBody(person, employee);
 
-        public EmployeeDashboard(Person person, Employee employee) {
-            initComponents();
-            this.currentPerson = person;
-            this.currentEmployee = employee;
-            loadHeader();
-            LoadBody(person, employee);
+    }
 
-        }
+    private void loadHeader() {
+        header.setLayout(new java.awt.BorderLayout());
+        header.removeAll();
+        header.add(new HeaderPannel("Hi " + currentPerson.getFirstName() + "!"), java.awt.BorderLayout.CENTER);
+        header.revalidate();
+        header.repaint();
+    }
 
-        private void loadHeader() {
-            header.setLayout(new java.awt.BorderLayout());
-            header.removeAll();
-            header.add(new HeaderPannel("Hi " + currentPerson.getFirstName() + "!"), java.awt.BorderLayout.CENTER);
-            header.revalidate();
-            header.repaint();
-        }
+    //Administrator, service, handler
+    public void openLostReportsFrame() {
 
-        //Administrator, service, handler
-        public void openLostReportsFrame() {
+        javax.swing.JFrame frame
+                = new javax.swing.JFrame("Lost Baggage Report Management");
 
-            javax.swing.JFrame frame
-                    = new javax.swing.JFrame("Lost Baggage Report Management");
+        frame.setDefaultCloseOperation(
+                javax.swing.JFrame.DISPOSE_ON_CLOSE
+        );
 
-            frame.setDefaultCloseOperation(
-                    javax.swing.JFrame.DISPOSE_ON_CLOSE
-            );
+        frame.setSize(1050, 650);
+        frame.setLocationRelativeTo(this);
 
-            frame.setSize(1050, 650);
-            frame.setLocationRelativeTo(this);
+        javax.swing.JPanel mainPanel = new javax.swing.JPanel(
+                new java.awt.BorderLayout(10, 10)
+        );
 
-            javax.swing.JPanel mainPanel = new javax.swing.JPanel(
-                    new java.awt.BorderLayout(10, 10)
-            );
+        mainPanel.setBorder(
+                javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        );
 
-            mainPanel.setBorder(
-                    javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20)
-            );
+        // Header
+        javax.swing.JLabel heading = new javax.swing.JLabel(
+                "Lost Baggage Reports"
+        );
 
-            // Header
-            javax.swing.JLabel heading = new javax.swing.JLabel(
-                    "Lost Baggage Reports"
-            );
+        heading.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
 
-            heading.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
+        javax.swing.JPanel header = new javax.swing.JPanel(
+                new java.awt.GridLayout(2, 1, 0, 5)
+        );
 
-             
- 
+        header.add(heading);
 
-            javax.swing.JPanel header = new javax.swing.JPanel(
-                    new java.awt.GridLayout(2, 1, 0, 5)
-            );
+        mainPanel.add(header, java.awt.BorderLayout.NORTH);
 
-            header.add(heading);
+        // Report container
+        javax.swing.JPanel rows = new javax.swing.JPanel();
 
-            mainPanel.add(header, java.awt.BorderLayout.NORTH);
+        rows.setLayout(new javax.swing.BoxLayout(
+                rows, javax.swing.BoxLayout.Y_AXIS
+        ));
 
-            // Report container
-            javax.swing.JPanel rows = new javax.swing.JPanel();
+        rows.setBackground(new java.awt.Color(245, 247, 250));
 
-            rows.setLayout(new javax.swing.BoxLayout(
-                    rows, javax.swing.BoxLayout.Y_AXIS
-            ));
+        try {
 
-            rows.setBackground(new java.awt.Color(245, 247, 250));
+            java.util.List<LostBaggageReport> reports
+                    = new LostBaggageReportDAO().findAll();
 
-            try {
+            if (reports.isEmpty()) {
 
-                java.util.List<LostBaggageReport> reports
-                        = new LostBaggageReportDAO().findAll();
+                javax.swing.JLabel emptyLabel = new javax.swing.JLabel(
+                        "No lost baggage reports available."
+                );
 
-                if (reports.isEmpty()) {
+                emptyLabel.setFont(
+                        new java.awt.Font("Arial", java.awt.Font.PLAIN, 16)
+                );
 
-                    javax.swing.JLabel emptyLabel = new javax.swing.JLabel(
-                            "No lost baggage reports available."
-                    );
+                rows.add(emptyLabel);
 
-                    emptyLabel.setFont(
-                            new java.awt.Font("Arial", java.awt.Font.PLAIN, 16)
-                    );
+            }
 
-                    rows.add(emptyLabel);
+            for (LostBaggageReport report : reports) {
 
+                javax.swing.JPanel card = new javax.swing.JPanel(
+                        new java.awt.BorderLayout(15, 10)
+                );
+
+                card.setBackground(java.awt.Color.WHITE);
+
+                card.setBorder(
+                        javax.swing.BorderFactory.createCompoundBorder(
+                                javax.swing.BorderFactory.createLineBorder(
+                                        new java.awt.Color(220, 225, 230)
+                                ),
+                                javax.swing.BorderFactory.createEmptyBorder(
+                                        15, 15, 15, 15
+                                )
+                        )
+                );
+
+                card.setMaximumSize(
+                        new java.awt.Dimension(Integer.MAX_VALUE, 140)
+                );
+
+                // Report information
+                javax.swing.JPanel details = new javax.swing.JPanel(
+                        new java.awt.GridLayout(0, 1, 0, 6)
+                );
+
+                details.setOpaque(false);
+
+                javax.swing.JLabel reportID = new javax.swing.JLabel(
+                        "Report ID: " + report.getReportID()
+                );
+
+                reportID.setFont(
+                        new java.awt.Font("Arial", java.awt.Font.BOLD, 16)
+                );
+
+                javax.swing.JLabel tag = new javax.swing.JLabel(
+                        "Baggage Tag: " + report.getTagNumber()
+                );
+
+                javax.swing.JLabel reason = new javax.swing.JLabel(
+                        "Reason: " + report.getReason()
+                );
+
+                String officer = report.getOfficerID() == null
+                        || report.getOfficerID().trim().isEmpty()
+                        ? "Unassigned" : report.getOfficerID();
+
+                javax.swing.JLabel officerLabel = new javax.swing.JLabel(
+                        "Assigned Officer: " + officer
+                );
+
+                javax.swing.JLabel status = new javax.swing.JLabel(
+                        "Status: " + report.getStatus()
+                );
+
+                status.setFont(
+                        new java.awt.Font("Arial", java.awt.Font.BOLD, 13)
+                );
+
+                // Status colours
+                switch (report.getStatus()) {
+
+                    case "Open":
+                        status.setForeground(new java.awt.Color(220, 120, 0));
+                        break;
+
+                    case "In Progress":
+                        status.setForeground(new java.awt.Color(40, 110, 200));
+                        break;
+
+                    case "Resolved":
+                        status.setForeground(new java.awt.Color(30, 150, 80));
+                        break;
+
+                    default:
+                        status.setForeground(java.awt.Color.GRAY);
                 }
 
-                for (LostBaggageReport report : reports) {
+                details.add(reportID);
+                details.add(tag);
+                details.add(reason);
+                details.add(officerLabel);
+                details.add(status);
 
-                    javax.swing.JPanel card = new javax.swing.JPanel(
-                            new java.awt.BorderLayout(15, 10)
+                card.add(details, java.awt.BorderLayout.CENTER);
+
+                // Update button
+                javax.swing.JButton updateButton
+                        = new javax.swing.JButton("Update Report");
+
+//                    updateButton.setFocusPainted(false);
+                updateButton.addActionListener(event -> {
+
+                    javax.swing.JTextField officerField
+                            = new javax.swing.JTextField(
+                                    report.getOfficerID() == null
+                                    ? "" : report.getOfficerID()
+                            );
+
+                    javax.swing.JComboBox<String> statusBox
+                            = new javax.swing.JComboBox<>(
+                                    new String[]{
+                                        "Open",
+                                        "In Progress",
+                                        "Resolved"
+                                    }
+                            );
+
+                    statusBox.setSelectedItem(report.getStatus());
+
+                    javax.swing.JPanel form = new javax.swing.JPanel(
+                            new java.awt.GridLayout(0, 2, 10, 12)
                     );
 
-                    card.setBackground(java.awt.Color.WHITE);
-
-                    card.setBorder(
-                            javax.swing.BorderFactory.createCompoundBorder(
-                                    javax.swing.BorderFactory.createLineBorder(
-                                            new java.awt.Color(220, 225, 230)
-                                    ),
-                                    javax.swing.BorderFactory.createEmptyBorder(
-                                            15, 15, 15, 15
-                                    )
+                    form.setBorder(
+                            javax.swing.BorderFactory.createEmptyBorder(
+                                    10, 10, 10, 10
                             )
                     );
 
-                    card.setMaximumSize(
-                            new java.awt.Dimension(Integer.MAX_VALUE, 140)
+                    form.add(new javax.swing.JLabel("Report ID:"));
+                    form.add(new javax.swing.JLabel(report.getReportID()));
+
+                    form.add(new javax.swing.JLabel("Baggage Tag:"));
+                    form.add(new javax.swing.JLabel(report.getTagNumber()));
+
+                    form.add(new javax.swing.JLabel("Assign Officer ID:"));
+                    form.add(officerField);
+
+                    form.add(new javax.swing.JLabel("Report Status:"));
+                    form.add(statusBox);
+
+                    int choice = javax.swing.JOptionPane.showConfirmDialog(
+                            frame,
+                            form,
+                            "Update Lost Baggage Report",
+                            javax.swing.JOptionPane.OK_CANCEL_OPTION,
+                            javax.swing.JOptionPane.PLAIN_MESSAGE
                     );
 
-                    // Report information
-                    javax.swing.JPanel details = new javax.swing.JPanel(
-                            new java.awt.GridLayout(0, 1, 0, 6)
-                    );
+                    if (choice == javax.swing.JOptionPane.OK_OPTION) {
 
-                    details.setOpaque(false);
+                        String newOfficer = officerField.getText().trim();
 
-                    javax.swing.JLabel reportID = new javax.swing.JLabel(
-                            "Report ID: " + report.getReportID()
-                    );
+                        String newStatus
+                                = (String) statusBox.getSelectedItem();
 
-                    reportID.setFont(
-                            new java.awt.Font("Arial", java.awt.Font.BOLD, 16)
-                    );
+                        if (newStatus == null || newStatus.trim().isEmpty()) {
+                            javax.swing.JOptionPane.showMessageDialog(
+                                    frame,
+                                    "Please select a valid status."
+                            );
+                            return;
+                        }
 
-                    javax.swing.JLabel tag = new javax.swing.JLabel(
-                            "Baggage Tag: " + report.getTagNumber()
-                    );
+                        // Confirm resolution
+                        if ("Resolved".equals(newStatus)
+                                && !"Resolved".equals(report.getStatus())) {
 
-                    javax.swing.JLabel reason = new javax.swing.JLabel(
-                            "Reason: " + report.getReason()
-                    );
+                            int confirm = javax.swing.JOptionPane.showConfirmDialog(
+                                    frame,
+                                    "Are you sure you want to mark this report as Resolved?",
+                                    "Confirm Resolution",
+                                    javax.swing.JOptionPane.YES_NO_OPTION
+                            );
 
-                    String officer = report.getOfficerID() == null
-                            || report.getOfficerID().trim().isEmpty()
-                            ? "Unassigned" : report.getOfficerID();
-
-                    javax.swing.JLabel officerLabel = new javax.swing.JLabel(
-                            "Assigned Officer: " + officer
-                    );
-
-                    javax.swing.JLabel status = new javax.swing.JLabel(
-                            "Status: " + report.getStatus()
-                    );
-
-                    status.setFont(
-                            new java.awt.Font("Arial", java.awt.Font.BOLD, 13)
-                    );
-
-                    // Status colours
-                    switch (report.getStatus()) {
-
-                        case "Open":
-                            status.setForeground(new java.awt.Color(220, 120, 0));
-                            break;
-
-                        case "In Progress":
-                            status.setForeground(new java.awt.Color(40, 110, 200));
-                            break;
-
-                        case "Resolved":
-                            status.setForeground(new java.awt.Color(30, 150, 80));
-                            break;
-
-                        default:
-                            status.setForeground(java.awt.Color.GRAY);
-                    }
-
-                    details.add(reportID);
-                    details.add(tag);
-                    details.add(reason);
-                    details.add(officerLabel);
-                    details.add(status);
-
-                    card.add(details, java.awt.BorderLayout.CENTER);
-
-                    // Update button
-                    javax.swing.JButton updateButton
-                            = new javax.swing.JButton("Update Report");
-
-//                    updateButton.setFocusPainted(false);
-
-                    updateButton.addActionListener(event -> {
-
-                        javax.swing.JTextField officerField
-                                = new javax.swing.JTextField(
-                                        report.getOfficerID() == null
-                                        ? "" : report.getOfficerID()
-                                );
-
-                        javax.swing.JComboBox<String> statusBox
-                                = new javax.swing.JComboBox<>(
-                                        new String[]{
-                                            "Open",
-                                            "In Progress",
-                                            "Resolved"
-                                        }
-                                );
-
-                        statusBox.setSelectedItem(report.getStatus());
-
-                        javax.swing.JPanel form = new javax.swing.JPanel(
-                                new java.awt.GridLayout(0, 2, 10, 12)
-                        );
-
-                        form.setBorder(
-                                javax.swing.BorderFactory.createEmptyBorder(
-                                        10, 10, 10, 10
-                                )
-                        );
-
-                        form.add(new javax.swing.JLabel("Report ID:"));
-                        form.add(new javax.swing.JLabel(report.getReportID()));
-
-                        form.add(new javax.swing.JLabel("Baggage Tag:"));
-                        form.add(new javax.swing.JLabel(report.getTagNumber()));
-
-                        form.add(new javax.swing.JLabel("Assign Officer ID:"));
-                        form.add(officerField);
-
-                        form.add(new javax.swing.JLabel("Report Status:"));
-                        form.add(statusBox);
-
-                        int choice = javax.swing.JOptionPane.showConfirmDialog(
-                                frame,
-                                form,
-                                "Update Lost Baggage Report",
-                                javax.swing.JOptionPane.OK_CANCEL_OPTION,
-                                javax.swing.JOptionPane.PLAIN_MESSAGE
-                        );
-
-                        if (choice == javax.swing.JOptionPane.OK_OPTION) {
-
-                            String newOfficer = officerField.getText().trim();
-
-                            String newStatus
-                                    = (String) statusBox.getSelectedItem();
-
-                            if (newStatus == null || newStatus.trim().isEmpty()) {
-                                javax.swing.JOptionPane.showMessageDialog(
-                                        frame,
-                                        "Please select a valid status."
-                                );
+                            if (confirm != javax.swing.JOptionPane.YES_OPTION) {
                                 return;
                             }
+                        }
 
-                            // Confirm resolution
-                            if ("Resolved".equals(newStatus)
-                                    && !"Resolved".equals(report.getStatus())) {
+                        try {
 
-                                int confirm = javax.swing.JOptionPane.showConfirmDialog(
-                                        frame,
-                                        "Are you sure you want to mark this report as Resolved?",
-                                        "Confirm Resolution",
-                                        javax.swing.JOptionPane.YES_NO_OPTION
-                                );
-
-                                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
-                                    return;
-                                }
-                            }
-
-                            try {
-
-                                boolean updated
-                                        = new LostBaggageReportDAO().updateReport(
-                                                report.getReportID(),
-                                                newOfficer,
-                                                newStatus
-                                        );
-
-                                if (updated) {
-
-                                    javax.swing.JOptionPane.showMessageDialog(
-                                            frame,
-                                            "Report updated successfully!"
+                            boolean updated
+                                    = new LostBaggageReportDAO().updateReport(
+                                            report.getReportID(),
+                                            newOfficer,
+                                            newStatus
                                     );
 
-                                    frame.dispose();
-                                    openLostReportsFrame();
-
-                                } else {
-
-                                    javax.swing.JOptionPane.showMessageDialog(
-                                            frame,
-                                            "No report was updated. Please check the report ID."
-                                    );
-                                }
-
-                            } catch (java.sql.SQLException ex) {
+                            if (updated) {
 
                                 javax.swing.JOptionPane.showMessageDialog(
                                         frame,
-                                        "Update failed: " + ex.getMessage(),
-                                        "Database Error",
-                                        javax.swing.JOptionPane.ERROR_MESSAGE
+                                        "Report updated successfully!"
+                                );
+
+                                frame.dispose();
+                                openLostReportsFrame();
+
+                            } else {
+
+                                javax.swing.JOptionPane.showMessageDialog(
+                                        frame,
+                                        "No report was updated. Please check the report ID."
                                 );
                             }
+
+                        } catch (java.sql.SQLException ex) {
+
+                            javax.swing.JOptionPane.showMessageDialog(
+                                    frame,
+                                    "Update failed: " + ex.getMessage(),
+                                    "Database Error",
+                                    javax.swing.JOptionPane.ERROR_MESSAGE
+                            );
                         }
-                    });
+                    }
+                });
 
-                    javax.swing.JPanel buttonPanel = new javax.swing.JPanel(
-                            new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT)
-                    );
-
-                    buttonPanel.setOpaque(false);
-                    buttonPanel.add(updateButton);
-
-                    card.add(buttonPanel, java.awt.BorderLayout.EAST);
-
-                    rows.add(card);
-
-                    rows.add(javax.swing.Box.createVerticalStrut(12));
-                }
-
-                javax.swing.JScrollPane scrollPane
-                        = new javax.swing.JScrollPane(rows);
-
-                scrollPane.setBorder(null);
-
-                mainPanel.add(scrollPane, java.awt.BorderLayout.CENTER);
-
-                frame.add(mainPanel);
-                frame.setVisible(true);
-
-            } catch (java.sql.SQLException ex) {
-
-                javax.swing.JOptionPane.showMessageDialog(
-                        this,
-                        "Could not load reports: " + ex.getMessage(),
-                        "Database Error",
-                        javax.swing.JOptionPane.ERROR_MESSAGE
+                javax.swing.JPanel buttonPanel = new javax.swing.JPanel(
+                        new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT)
                 );
+
+                buttonPanel.setOpaque(false);
+                buttonPanel.add(updateButton);
+
+                card.add(buttonPanel, java.awt.BorderLayout.EAST);
+
+                rows.add(card);
+
+                rows.add(javax.swing.Box.createVerticalStrut(12));
             }
+
+            javax.swing.JScrollPane scrollPane
+                    = new javax.swing.JScrollPane(rows);
+
+            scrollPane.setBorder(null);
+
+            mainPanel.add(scrollPane, java.awt.BorderLayout.CENTER);
+
+            frame.add(mainPanel);
+            frame.setVisible(true);
+
+        } catch (java.sql.SQLException ex) {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Could not load reports: " + ex.getMessage(),
+                    "Database Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
 
     }
 
@@ -434,12 +430,9 @@ import java.sql.*;
 
         } catch (SQLException e) {
 
-            JOptionPane.showMessageDialog(
-                    frame,
-                    "Error loading baggage records: " + e.getMessage(),
-                    "Database Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
 
         // Remove selected baggage
@@ -490,12 +483,9 @@ import java.sql.*;
 
                 } catch (SQLException ex) {
 
-                    JOptionPane.showMessageDialog(
-                            frame,
-                            "Unable to remove baggage: " + ex.getMessage(),
-                            "Database Error",
-                            JOptionPane.ERROR_MESSAGE
-                    );
+                    SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+                    Error.setLocationRelativeTo(this);
+                    Error.setVisible(true);
                 }
             }
         });
@@ -521,15 +511,10 @@ import java.sql.*;
     //customer service
     private void openBaggageLookupFrame() {
         BaggageLookUpFrame lookUpFrame = new BaggageLookUpFrame();
-            lookUpFrame.setLocationRelativeTo(this);
-            lookUpFrame.setVisible(true);
-             
+        lookUpFrame.setLocationRelativeTo(this);
+        lookUpFrame.setVisible(true);
+
     }
-
-     
-
-
- 
 
     public void TrackBaggage() {
         openBaggageLookupFrame();
@@ -606,7 +591,8 @@ import java.sql.*;
             DashboardButtonCard card2
                     = new DashboardButtonCard("Manage Baggages", this::ManageBaggage);
 
-            card2.setPreferredSize(new java.awt.Dimension(251, 292));Body.add(card2);
+            card2.setPreferredSize(new java.awt.Dimension(251, 292));
+            Body.add(card2);
 
             Body.revalidate();
             Body.repaint();
@@ -700,19 +686,19 @@ import java.sql.*;
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    public static void main(String args[]) {
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
+        public static void main(String args[]) {
+            try {
+                for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                    if ("Nimbus".equals(info.getName())) {
+                        javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                        break;
+                    }
                 }
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+                logger.log(java.util.logging.Level.SEVERE, null, ex);
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            /* Create and display the form */
         }
-        /* Create and display the form */
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Body;

@@ -1,6 +1,7 @@
 package com.mycompany.baggyoopproject.UI;
 //login form
 //done
+
 import com.mycompany.baggyoopproject.Database.PersonDAO;
 import com.mycompany.baggyoopproject.Database.EmployeeDAO;
 import com.mycompany.baggyoopproject.Database.PassengerDAO;
@@ -12,7 +13,8 @@ import com.mycompany.baggyoopproject.Models.Passenger;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import com.mycompany.baggyoopproject.Exceptions.ValidationException;
+import com.mycompany.baggyoopproject.Exceptions.InputValidation;
+import com.mycompany.baggyoopproject.Exceptions.DBRecordException;
 
 /**
  *
@@ -131,22 +133,22 @@ public class LoginForm extends javax.swing.JPanel {
     }//GEN-LAST:event_PasswordFieldActionPerformed
     //input validation (username and password)
     private void checkValues(String username, String password)
-            throws ValidationException {
+            throws InputValidation {
 
         if (username.isEmpty() && password.isEmpty()) {
-            throw new ValidationException(
+            throw new InputValidation(
                     "Please enter values for username and password."
             );
         }
 
         if (username.isEmpty()) {
-            throw new ValidationException(
+            throw new InputValidation(
                     "Please enter a username."
             );
         }
 
         if (password.isEmpty()) {
-            throw new ValidationException(
+            throw new InputValidation(
                     "Please enter a password."
             );
         }
@@ -163,7 +165,7 @@ public class LoginForm extends javax.swing.JPanel {
                     = new PersonDAO().findPersonForLogin(username, password);
 
             if (person == null) {
-                throw new ValidationException("Incorrect username or password.");
+                throw new InputValidation("Incorrect username or password.");
             }
 
             if ("Passenger".equalsIgnoreCase(person.getRole())) {
@@ -172,7 +174,7 @@ public class LoginForm extends javax.swing.JPanel {
                         .findByPersonID(person.getPersonID());
 
                 if (passenger == null) {
-                    throw new ValidationException(
+                    throw new DBRecordException(
                             "No passenger record was found for this account."
                     );
                 }
@@ -185,7 +187,7 @@ public class LoginForm extends javax.swing.JPanel {
                         .findByPersonID(person.getPersonID());
 
                 if (employee == null) {
-                    throw new ValidationException(
+                    throw new DBRecordException(
                             "No employee record was found for this account."
                     );
                 }
@@ -193,20 +195,22 @@ public class LoginForm extends javax.swing.JPanel {
                 mainFrame.showScreen("Employeedashboard", person, employee);
 
             } else {
-                throw new ValidationException(
+                throw new DBRecordException(
                         "Unknown role: " + person.getRole()
                 );
             }
 
-        } catch (ValidationException e) {
+        } catch (InputValidation e) {
 
             javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
 
-        } catch (java.sql.SQLException ex) {
-
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Database error: " + ex.getMessage()
-            );
+        } catch(DBRecordException e){
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+        catch (java.sql.SQLException ex) {
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
 
     }//GEN-LAST:event_LoginBtnActionPerformed

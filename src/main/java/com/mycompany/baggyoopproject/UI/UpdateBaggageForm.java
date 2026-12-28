@@ -221,9 +221,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
             FlightTextFIeld.setText("");
 
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Database error: " + ex.getMessage()
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
     }//GEN-LAST:event_FlightAddBtnActionPerformed
 
@@ -251,9 +251,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
             LocationTextField.setText("");
 
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Database error: " + ex.getMessage()
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
     }//GEN-LAST:event_LocatonAddBtnActionPerformed
 
@@ -292,12 +292,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                 this.dispose();
             }
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Could not save tracking record: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
     }//GEN-LAST:event_UpdateBtnActionPerformed
 
@@ -316,12 +313,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                     : information);
             BaggageInfText.setCaretPosition(0);
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Could not load baggage information: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
         }
     }//GEN-LAST:event_BaggageInfoAddBtnActionPerformed
 

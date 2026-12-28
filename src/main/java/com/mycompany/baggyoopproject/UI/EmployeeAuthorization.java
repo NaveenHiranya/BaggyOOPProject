@@ -1,5 +1,6 @@
 package com.mycompany.baggyoopproject.UI;
 //done
+
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Database.DatabaseConnection;
 import java.sql.Connection;
@@ -49,10 +50,9 @@ public class EmployeeAuthorization extends javax.swing.JFrame {
             return valid;
 
         } catch (java.sql.SQLException e) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Database error: " + e.getMessage()
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
             return false;
         }
     }

@@ -125,12 +125,9 @@ public class PassengerForm extends javax.swing.JPanel {
             }
             mainFrame.showScreen("passengerdashboard", currentPerson, passenger);
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Could not save passenger: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
+            Error.setLocationRelativeTo(this);
+            Error.setVisible(true);
     }//GEN-LAST:event_SubmitBtnActionPerformed
     }
 

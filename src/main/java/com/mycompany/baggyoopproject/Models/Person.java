@@ -4,7 +4,7 @@ package com.mycompany.baggyoopproject.Models;
  *
  * @author navee
  */
-public class Person {
+public abstract class Person {
     private String personID;
     private String firstName;
     private String lastName;
