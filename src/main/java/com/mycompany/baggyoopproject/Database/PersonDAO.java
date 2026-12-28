@@ -1,6 +1,8 @@
 package com.mycompany.baggyoopproject.Database;
 
 import com.mycompany.baggyoopproject.Models.Person;
+import com.mycompany.baggyoopproject.Models.Employee;
+import com.mycompany.baggyoopproject.Models.Passenger;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -81,19 +83,26 @@ public class PersonDAO {
                     return null;
                 }
 
-                Person person = new Person();
-                person.setPersonID(result.getString("personID"));
-                person.setUserName(result.getString("username"));
-                person.setPassword(result.getString("passwordHash"));
-                person.setAddress(result.getString("address"));
-                person.setContactNumber(result.getString("contactNo"));
-                person.setAccountStatus(result.getString("accountStatus"));
-                person.setRole(result.getString("role"));
-
                 String[] nameParts = result.getString("name").split(" ", 2);
-                person.setFirstName(nameParts[0]);
-                person.setLastName(nameParts.length > 1 ? nameParts[1] : "");
-
+                String personID = result.getString("personID");
+                String role = result.getString("role");
+                String firstName = nameParts[0];
+                String lastName = nameParts.length > 1 ? nameParts[1] : "";
+                String address = result.getString("address");
+                String contactNo = result.getString("contactNo");
+                String userName = result.getString("username");
+                String passwordHash = result.getString("passwordHash");
+                Person person;
+                if ("Passenger".equalsIgnoreCase(role)) {
+                    person = new Passenger(null, personID, null, null, firstName, lastName,
+                            address, role, contactNo, userName, passwordHash);
+                } else if ("Employee".equalsIgnoreCase(role)) {
+                    person = new Employee(null, personID, null, null, firstName, lastName,
+                            address, role, contactNo, userName, passwordHash);
+                } else {
+                    return null;
+                }
+                person.setAccountStatus(result.getString("accountStatus"));
                 return person;
             }
         }

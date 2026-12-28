@@ -3,6 +3,8 @@ package com.mycompany.baggyoopproject.UI;
 import com.mycompany.baggyoopproject.Database.PersonIDGenerator;
 import com.mycompany.baggyoopproject.Database.PersonDAO;
 import com.mycompany.baggyoopproject.Models.Person;
+import com.mycompany.baggyoopproject.Models.Employee;
+import com.mycompany.baggyoopproject.Models.Passenger;
 import com.mycompany.baggyoopproject.Exceptions.InputValidation;
 import java.awt.Dimension;
 import javax.swing.JPanel;
@@ -362,16 +364,11 @@ public class RegisterForm extends javax.swing.JPanel {
             // WARNING: Hash the password before saving; this currently stores it as plain text.
             String passwordHash = password;
 
-            Person person = new Person(
-                    personID,
-                    firstName,
-                    lastName,
-                    address,
-                    role,
-                    contactNumber,
-                    userName,
-                    passwordHash
-            );
+            Person person = "Employee".equals(role)
+                    ? new Employee(null, personID, null, null, firstName, lastName, address,
+                            role, contactNumber, userName, passwordHash)
+                    : new Passenger(null, personID, null, null, firstName, lastName, address,
+                            role, contactNumber, userName, passwordHash);
 
             new PersonDAO().storePerson(person, passwordHash);
 
