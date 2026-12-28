@@ -111,7 +111,7 @@ public class EmployeeForm extends javax.swing.JPanel {
         try {
             EmployeeDAO dao = new EmployeeDAO();
             String employeeID = dao.generateEmployeeID();
-            String personID = currentPerson.getPassengerID();
+            String personID = currentPerson.getPersonID();
 
             Employee employee
                     = new Employee(employeeID, personID, roleName, shift);

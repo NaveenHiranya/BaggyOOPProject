@@ -5,7 +5,7 @@ package com.mycompany.baggyoopproject.Models;
  * @author navee
  */
 public class Person {
-    private String passengerID;
+    private String personID;
     private String firstName;
     private String lastName;
     private String address;
@@ -20,9 +20,9 @@ public class Person {
     }
 
     // Parameterized constructor
-    public Person(String passengerID, String firstName, String lastName, String address,
+    public Person(String personID, String firstName, String lastName, String address,
                   String role, String contactNumber, String userName, String password) {
-        this.passengerID = passengerID;
+        this.personID = personID;
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
@@ -34,8 +34,8 @@ public class Person {
     }
 
     // Getters and Setters
-    public String getPassengerID() {
-        return passengerID;
+    public String getPersonID() {
+        return personID;
     }
 
     public String getAccountStatus() {
@@ -46,9 +46,9 @@ public class Person {
         this.accountStatus = status;
     }
 
-    public void setPassengerID(String passengerID) {
+    public void setPersonID(String personID) {
 
-        this.passengerID = passengerID;
+        this.personID = personID;
     }
 
     public String getFirstName() {

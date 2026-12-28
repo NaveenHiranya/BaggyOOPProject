@@ -171,7 +171,7 @@ public class LoginForm extends javax.swing.JPanel {
             if ("Passenger".equalsIgnoreCase(person.getRole())) {
 
                 Passenger passenger = new PassengerDAO()
-                        .findByPersonID(person.getPassengerID());
+                        .findByPersonID(person.getPersonID());
 
                 if (passenger == null) {
                     throw new DBRecordException(
@@ -184,7 +184,7 @@ public class LoginForm extends javax.swing.JPanel {
             } else if ("Employee".equalsIgnoreCase(person.getRole())) {
 
                 Employee employee = new EmployeeDAO()
-                        .findByPersonID(person.getPassengerID());
+                        .findByPersonID(person.getPersonID());
 
                 if (employee == null) {
                     throw new DBRecordException(

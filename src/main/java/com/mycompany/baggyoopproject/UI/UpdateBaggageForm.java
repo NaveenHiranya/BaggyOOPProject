@@ -278,7 +278,7 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
             TrackingRecord record = new TrackingRecord(
                     trackingID,
                     tagNumber,
-                    currentPerson.getPassengerID(), // Person ID used as updaterID
+                    currentPerson.getPersonID(), // Person ID used as updaterID
                     selectedFlightID,
                     status,
                     selectedLocationID,
