@@ -13,6 +13,27 @@ import java.sql.SQLException;
 
 public class LocationDAO {
 
+    public java.util.List<Location> findAll() throws SQLException {
+        String sql = """
+            SELECT locationID, locationCode, locationName, airportID
+            FROM Location
+            ORDER BY locationCode
+            """;
+        java.util.List<Location> locations = new java.util.ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet result = statement.executeQuery()) {
+            while (result.next()) {
+                locations.add(new Location(
+                        result.getString("locationID"),
+                        result.getString("locationCode"),
+                        result.getString("locationName"),
+                        result.getString("airportID")));
+            }
+        }
+        return locations;
+    }
+
     public Location findByLocationCode(String locationCode)
             throws SQLException {
 
