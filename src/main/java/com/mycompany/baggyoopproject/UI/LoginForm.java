@@ -132,8 +132,7 @@ public class LoginForm extends javax.swing.JPanel {
     private void PasswordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFieldActionPerformed
     }//GEN-LAST:event_PasswordFieldActionPerformed
     //input validation (username and password)
-    private void checkValues(String username, String password)
-            throws InputValidation {
+    private void checkValues(String username, String password) throws InputValidation {
 
         if (username.isEmpty() && password.isEmpty()) {
             throw new InputValidation(

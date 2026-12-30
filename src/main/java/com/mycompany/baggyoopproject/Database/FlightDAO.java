@@ -22,7 +22,7 @@ public class FlightDAO {
                    departureDate, departureTime, arrivalDate, arrivalTime
             FROM Flight
             WHERE flightNumber = ?
-            """;
+           """;
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {

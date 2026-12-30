@@ -13,13 +13,13 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-public class PassengerReportsFrame extends javax.swing.JFrame {
+public class PassengerReportsFrameC extends javax.swing.JFrame {
 
     private static final Color BACKGROUND = new Color(0, 34, 41);
     private static final Color CARD_BACKGROUND = new Color(0, 52, 61);
     private final Passenger passenger;
 
-    public PassengerReportsFrame(Passenger passenger) {
+    public PassengerReportsFrameC(Passenger passenger) {
         this.passenger = passenger;
         initComponents();
         setMinimumSize(new java.awt.Dimension(650, 480));

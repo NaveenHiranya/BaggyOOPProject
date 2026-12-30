@@ -28,7 +28,6 @@ public class PassengerDashboard extends javax.swing.JFrame {
         initComponents();
         loadHeader();
         loadBody();
-
     }
 
     private void loadHeader() {
@@ -269,7 +268,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
     }
 
     public void ShowReports(Passenger currentPassenger) {
-        PassengerReportsFrame reportsFrame = new PassengerReportsFrame(currentPassenger);
+        PassengerReportsFrameC reportsFrame = new PassengerReportsFrameC(currentPassenger);
         reportsFrame.setLocationRelativeTo(this);
         reportsFrame.setVisible(true);
     }
