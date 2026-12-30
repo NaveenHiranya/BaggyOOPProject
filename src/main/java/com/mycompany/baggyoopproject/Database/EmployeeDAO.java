@@ -95,4 +95,38 @@ public class EmployeeDAO {
         }
     }
 
+    public java.util.List<Employee> findAll() throws SQLException {
+        String sql = """
+        SELECT e.employeeID, e.personID, e.shift, r.roleName, p.name, p.address,
+               p.contactNo, p.username, p.role
+        FROM Employee e
+        JOIN Role r ON r.roleID = e.roleID
+        JOIN Person p ON p.personID = e.personID
+        ORDER BY p.name, e.employeeID
+        """;
+        java.util.List<Employee> employees = new java.util.ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet result = statement.executeQuery()) {
+            while (result.next()) {
+                String fullName = result.getString("name");
+                String[] nameParts = fullName == null ? new String[]{"", ""} : fullName.split(" ", 2);
+                employees.add(new Employee(
+                        result.getString("employeeID"),
+                        result.getString("personID"),
+                        result.getString("roleName"),
+                        result.getString("shift"),
+                        nameParts[0],
+                        nameParts.length > 1 ? nameParts[1] : "",
+                        result.getString("address"),
+                        result.getString("role"),
+                        result.getString("contactNo"),
+                        result.getString("username"),
+                        null
+                ));
+            }
+        }
+        return employees;
+    }
+
 }

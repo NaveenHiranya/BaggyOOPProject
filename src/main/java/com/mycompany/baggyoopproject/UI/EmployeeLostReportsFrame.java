@@ -7,12 +7,10 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.List;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextField;
 
 /** Displays and updates lost baggage reports for employee staff. */
 public class EmployeeLostReportsFrame extends javax.swing.JFrame {
@@ -76,7 +74,11 @@ public class EmployeeLostReportsFrame extends javax.swing.JFrame {
         updateButton.setBackground(new Color(0, 184, 144));
         updateButton.setForeground(Color.WHITE);
         updateButton.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        updateButton.addActionListener(event -> updateReport(report));
+        updateButton.addActionListener(event -> {
+            EmployeeLostReportUpdateFrame frame = new EmployeeLostReportUpdateFrame(report, this::loadReports);
+            frame.setLocationRelativeTo(this);
+            frame.setVisible(true);
+        });
         JPanel action = new JPanel(new BorderLayout());
         action.setOpaque(false);
         action.add(updateButton, BorderLayout.NORTH);
@@ -93,46 +95,6 @@ public class EmployeeLostReportsFrame extends javax.swing.JFrame {
 
     private String value(Object value) {
         return value == null || value.toString().isBlank() ? "Unavailable" : value.toString();
-    }
-
-    private void updateReport(LostBaggageReport report) {
-        JTextField officerField = new JTextField(
-                report.getOfficerID() == null ? "" : report.getOfficerID());
-        JComboBox<String> statusBox = new JComboBox<>(new String[]{"Open", "In Progress", "Resolved"});
-        statusBox.setSelectedItem(report.getStatus());
-        JPanel form = new JPanel(new GridLayout(0, 2, 10, 12));
-        form.add(new JLabel("Report ID:"));
-        form.add(new JLabel(report.getReportID()));
-        form.add(new JLabel("Passenger contact:"));
-        form.add(new JLabel(value(report.getPassengerContactNumber())));
-        form.add(new JLabel("Assign officer ID:"));
-        form.add(officerField);
-        form.add(new JLabel("Report status:"));
-        form.add(statusBox);
-
-        int choice = JOptionPane.showConfirmDialog(this, form, "Update Lost Baggage Report",
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (choice != JOptionPane.OK_OPTION) {
-            return;
-        }
-        String status = (String) statusBox.getSelectedItem();
-        if ("Resolved".equals(status) && !"Resolved".equalsIgnoreCase(report.getStatus())
-                && JOptionPane.showConfirmDialog(this, "Mark this report as resolved?",
-                        "Confirm resolution", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
-            return;
-        }
-        try {
-            boolean updated = new LostBaggageReportDAO().updateReport(
-                    report.getReportID(), officerField.getText().trim(), status);
-            if (updated) {
-                loadReports();
-            } else {
-                JOptionPane.showMessageDialog(this, "No report was updated.");
-            }
-        } catch (java.sql.SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Update failed: " + ex.getMessage(),
-                    "Database error", JOptionPane.ERROR_MESSAGE);
-        }
     }
 
     @SuppressWarnings("unchecked")
