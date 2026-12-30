@@ -52,6 +52,14 @@ public class EmployeeDashboard extends javax.swing.JFrame {
         openLostReportsFrame();
     }
 
+    private void openUserRegistration() {
+        MainFrame registrationFrame = new MainFrame();
+        registrationFrame.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        registrationFrame.showScreen("register");
+        registrationFrame.setLocationRelativeTo(this);
+        registrationFrame.setVisible(true);
+    }
+
     private void ManageBaggage() {
 
         JFrame frame = new JFrame("Manage Baggages");
@@ -286,6 +294,11 @@ public class EmployeeDashboard extends javax.swing.JFrame {
             card2.setPreferredSize(new java.awt.Dimension(251, 292));
             Body.add(card2);
 
+            DashboardButtonCard registerUserCard
+                    = new DashboardButtonCard("Register User / Employee", this::openUserRegistration);
+            registerUserCard.setPreferredSize(new java.awt.Dimension(251, 292));
+            Body.add(registerUserCard);
+
             Body.revalidate();
             Body.repaint();
 
@@ -306,7 +319,7 @@ public class EmployeeDashboard extends javax.swing.JFrame {
         Body = new javax.swing.JPanel();
         RoleName = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(0, 34, 41));
 

@@ -362,7 +362,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
         ButtonBar = new javax.swing.JPanel();
         showAllPannel = new javax.swing.JPanel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(0, 34, 41));
 
@@ -393,7 +393,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
         ViewTextArea.setEditable(false);
         ViewTextArea.setBackground(new java.awt.Color(0, 34, 41));
         ViewTextArea.setColumns(20);
-        ViewTextArea.setFont(new java.awt.Font("Segoe UI", 1, 18));
+        ViewTextArea.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         ViewTextArea.setForeground(new java.awt.Color(255, 255, 255));
         ViewTextArea.setRows(5);
         ViewTextArea.setBorder(null);
