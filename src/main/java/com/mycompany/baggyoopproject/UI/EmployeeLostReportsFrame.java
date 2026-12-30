@@ -66,6 +66,7 @@ public class EmployeeLostReportsFrame extends javax.swing.JFrame {
         details.add(infoLabel("Passenger ID: " + value(report.getPassengerID()), false));
         details.add(infoLabel("Contact number: " + value(report.getPassengerContactNumber()), false));
         details.add(infoLabel("Assigned officer: " + value(report.getOfficerID()), false));
+        details.add(infoLabel("Officer contact: " + value(report.getOfficerContactNumber()), false));
         details.add(infoLabel("Reported: " + value(report.getReportDate()), false));
         details.add(infoLabel("Reason: " + value(report.getReason()), false));
         card.add(details, BorderLayout.CENTER);

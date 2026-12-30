@@ -150,6 +150,7 @@ public class PassengerReportsFrameC extends javax.swing.JFrame {
         details.add(createInfoLabel("Report ID", report.getReportID()));
         details.add(createInfoLabel("Reported", report.getReportDate() == null ? "Date unavailable" : report.getReportDate().toString()));
         details.add(createInfoLabel("Assigned officer", officer));
+        details.add(createInfoLabel("Officer contact", report.getOfficerContactNumber()));
         details.add(createInfoLabel("Resolved", resolved));
         reportCard.add(details, BorderLayout.CENTER);
 

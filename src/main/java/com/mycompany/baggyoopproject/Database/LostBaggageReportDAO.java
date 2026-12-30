@@ -64,10 +64,13 @@ public class LostBaggageReportDAO {
         String sql = """
         SELECT r.reportID, r.tagNumber, r.passengerID, r.officerID,
                r.reason, r.status, r.reportDate, r.resolvedDate,
-               p.contactNo AS passengerContactNumber
+               passengerPerson.contactNo AS passengerContactNumber,
+               officerPerson.contactNo AS officerContactNumber
         FROM LostBaggageReport r
         LEFT JOIN Passenger pa ON pa.passengerID = r.passengerID
-        LEFT JOIN Person p ON p.personID = pa.personID
+        LEFT JOIN Person passengerPerson ON passengerPerson.personID = pa.personID
+        LEFT JOIN Employee officer ON officer.employeeID = r.officerID
+        LEFT JOIN Person officerPerson ON officerPerson.personID = officer.personID
         ORDER BY r.reportDate DESC
         """;
 
@@ -85,7 +88,8 @@ public class LostBaggageReportDAO {
                         result.getString("status"),
                         result.getTimestamp("reportDate"),
                         result.getTimestamp("resolvedDate"),
-                        result.getString("passengerContactNumber")
+                        result.getString("passengerContactNumber"),
+                        result.getString("officerContactNumber")
                 ));
             }
         }
@@ -97,11 +101,14 @@ public class LostBaggageReportDAO {
             throws SQLException {
 
         String sql = """
-        SELECT reportID, tagNumber, passengerID, officerID,
-               reason, status, reportDate, resolvedDate
-        FROM LostBaggageReport
-        WHERE passengerID = ?
-        ORDER BY tagNumber, reportDate DESC
+        SELECT r.reportID, r.tagNumber, r.passengerID, r.officerID,
+               r.reason, r.status, r.reportDate, r.resolvedDate,
+               officerPerson.contactNo AS officerContactNumber
+        FROM LostBaggageReport r
+        LEFT JOIN Employee officer ON officer.employeeID = r.officerID
+        LEFT JOIN Person officerPerson ON officerPerson.personID = officer.personID
+        WHERE r.passengerID = ?
+        ORDER BY r.tagNumber, r.reportDate DESC
         """;
 
         java.util.List<LostBaggageReport> reports = new java.util.ArrayList<>();
@@ -120,7 +127,9 @@ public class LostBaggageReportDAO {
                             result.getString("reason"),
                             result.getString("status"),
                             result.getTimestamp("reportDate"),
-                            result.getTimestamp("resolvedDate")
+                            result.getTimestamp("resolvedDate"),
+                            null,
+                            result.getString("officerContactNumber")
                     ));
                 }
             }
