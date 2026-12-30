@@ -63,7 +63,6 @@ public class PassengerReportsFrameC extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         contentPanel = new javax.swing.JPanel();
-        headingPanel = new javax.swing.JPanel();
         headingLabel = new javax.swing.JLabel();
         subtitleLabel = new javax.swing.JLabel();
         reportsScrollPane = new javax.swing.JScrollPane();
@@ -73,16 +72,12 @@ public class PassengerReportsFrameC extends javax.swing.JFrame {
         setTitle("My Lost Baggage Reports");
         contentPanel.setBackground(new java.awt.Color(0, 34, 41));
         contentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 22, 20, 22));
-        headingPanel.setOpaque(false);
-        headingPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
         headingLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
         headingLabel.setForeground(new java.awt.Color(255, 255, 255));
         headingLabel.setText("Lost Baggage Reports");
-        headingPanel.add(headingLabel);
         subtitleLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
         subtitleLabel.setForeground(new java.awt.Color(190, 210, 213));
         subtitleLabel.setText("Review the status and details of your submitted reports.");
-        headingPanel.add(subtitleLabel);
         reportsPanel.setBackground(new java.awt.Color(0, 34, 41));
         reportsPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 2, 2, 2));
         reportsPanel.setLayout(new javax.swing.BoxLayout(reportsPanel, javax.swing.BoxLayout.Y_AXIS));
@@ -93,20 +88,33 @@ public class PassengerReportsFrameC extends javax.swing.JFrame {
 
         javax.swing.GroupLayout contentPanelLayout = new javax.swing.GroupLayout(contentPanel);
         contentPanel.setLayout(contentPanelLayout);
-        contentPanelLayout.setHorizontalGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(contentPanelLayout.createSequentialGroup().addContainerGap()
-                        .addGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(headingPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 776, Short.MAX_VALUE)
-                                .addComponent(reportsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 776, Short.MAX_VALUE))
-                        .addContainerGap()));
-        contentPanelLayout.setVerticalGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(contentPanelLayout.createSequentialGroup().addContainerGap()
-                        .addComponent(headingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(16, 16, 16)
-                        .addComponent(reportsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
-                        .addContainerGap()));
-        getContentPane().setLayout(new java.awt.BorderLayout());
-        getContentPane().add(contentPanel, java.awt.BorderLayout.CENTER);
+        contentPanelLayout.setHorizontalGroup(
+            contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(contentPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(headingLabel)
+                    .addComponent(subtitleLabel)
+                    .addComponent(reportsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 776, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        contentPanelLayout.setVerticalGroup(
+            contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(contentPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(headingLabel)
+                .addGap(4, 4, 4)
+                .addComponent(subtitleLabel)
+                .addGap(16, 16, 16)
+                .addComponent(reportsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -175,7 +183,6 @@ public class PassengerReportsFrameC extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel contentPanel;
     private javax.swing.JLabel headingLabel;
-    private javax.swing.JPanel headingPanel;
     private javax.swing.JPanel reportsPanel;
     private javax.swing.JScrollPane reportsScrollPane;
     private javax.swing.JLabel subtitleLabel;

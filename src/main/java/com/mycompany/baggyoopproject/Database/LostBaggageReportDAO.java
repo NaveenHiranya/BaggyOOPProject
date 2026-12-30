@@ -62,10 +62,13 @@ public class LostBaggageReportDAO {
 
     public java.util.List<LostBaggageReport> findAll() throws SQLException {
         String sql = """
-        SELECT reportID, tagNumber, passengerID, officerID,
-               reason, status, reportDate, resolvedDate
-        FROM LostBaggageReport
-        ORDER BY reportDate DESC
+        SELECT r.reportID, r.tagNumber, r.passengerID, r.officerID,
+               r.reason, r.status, r.reportDate, r.resolvedDate,
+               p.contactNo AS passengerContactNumber
+        FROM LostBaggageReport r
+        LEFT JOIN Passenger pa ON pa.passengerID = r.passengerID
+        LEFT JOIN Person p ON p.personID = pa.personID
+        ORDER BY r.reportDate DESC
         """;
 
         java.util.List<LostBaggageReport> reports = new java.util.ArrayList<>();
@@ -81,7 +84,8 @@ public class LostBaggageReportDAO {
                         result.getString("reason"),
                         result.getString("status"),
                         result.getTimestamp("reportDate"),
-                        result.getTimestamp("resolvedDate")
+                        result.getTimestamp("resolvedDate"),
+                        result.getString("passengerContactNumber")
                 ));
             }
         }

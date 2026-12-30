@@ -14,12 +14,13 @@ public class LostBaggageReport {
     private final String status;
     private final java.sql.Timestamp reportDate;
     private final java.sql.Timestamp resolvedDate;
+    private final String passengerContactNumber;
 
     public LostBaggageReport(String reportID, String tagNumber,
                              String passengerID, String officerID,
                              String reason, String status) {
         this(reportID, tagNumber, passengerID, officerID,
-             reason, status, null, null);
+             reason, status, null, null, null);
     }
 
     public LostBaggageReport(String reportID, String tagNumber,
@@ -27,6 +28,16 @@ public class LostBaggageReport {
                              String reason, String status,
                              java.sql.Timestamp reportDate,
                              java.sql.Timestamp resolvedDate) {
+        this(reportID, tagNumber, passengerID, officerID, reason, status,
+                reportDate, resolvedDate, null);
+    }
+
+    public LostBaggageReport(String reportID, String tagNumber,
+                             String passengerID, String officerID,
+                             String reason, String status,
+                             java.sql.Timestamp reportDate,
+                             java.sql.Timestamp resolvedDate,
+                             String passengerContactNumber) {
         this.reportID = reportID;
         this.tagNumber = tagNumber;
         this.passengerID = passengerID;
@@ -35,6 +46,7 @@ public class LostBaggageReport {
         this.status = status;
         this.reportDate = reportDate;
         this.resolvedDate = resolvedDate;
+        this.passengerContactNumber = passengerContactNumber;
     }
 
     public String getReportID() { return reportID; }
@@ -45,4 +57,5 @@ public class LostBaggageReport {
     public String getStatus() { return status; }
     public java.sql.Timestamp getReportDate() { return reportDate; }
     public java.sql.Timestamp getResolvedDate() { return resolvedDate; }
+    public String getPassengerContactNumber() { return passengerContactNumber; }
 }
