@@ -1,11 +1,9 @@
 package com.mycompany.baggyoopproject.UI;
 //remake this UI
 import com.mycompany.baggyoopproject.Database.BaggageDAO;
-import com.mycompany.baggyoopproject.Database.PassengerDAO;
 import com.mycompany.baggyoopproject.Database.TrackingRecordDAO;
 import com.mycompany.baggyoopproject.Models.Baggage;
 import com.mycompany.baggyoopproject.Models.Passenger;
-import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Models.TrackingRecord;
 import java.awt.Color;
 import java.awt.Component;
@@ -18,9 +16,9 @@ import javax.swing.JOptionPane;
 public class PassengerBaggageListFrame extends javax.swing.JFrame {
 
     private static final Color BACKGROUND = new Color(0, 34, 41);
-    private final Person person;
-    public PassengerBaggageListFrame(Person person) {
-        this.person = person;
+    private final Passenger passenger;
+    public PassengerBaggageListFrame(Passenger passenger) {
+        this.passenger = passenger;
         initComponents();
         loadBaggage();
     }
@@ -42,22 +40,18 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
 
         contentPanel.setBackground(new java.awt.Color(0, 34, 41));
         contentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        contentPanel.setLayout(new java.awt.BorderLayout(12, 12));
 
         heading.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
         heading.setForeground(java.awt.Color.WHITE);
         heading.setText("All Baggage");
-        contentPanel.add(heading, java.awt.BorderLayout.NORTH);
 
         cardsPanel.setBackground(new java.awt.Color(0, 34, 41));
         cardsPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 12));
         cardsScrollPane.setBorder(null);
         cardsScrollPane.getViewport().setBackground(new java.awt.Color(0, 34, 41));
         cardsScrollPane.setViewportView(cardsPanel);
-        contentPanel.add(cardsScrollPane, java.awt.BorderLayout.CENTER);
 
         detailsPanel.setBackground(new java.awt.Color(0, 34, 41));
-        detailsPanel.setLayout(new java.awt.BorderLayout(8, 8));
         detailsArea.setEditable(false);
         detailsArea.setBackground(new java.awt.Color(0, 34, 41));
         detailsArea.setColumns(40);
@@ -68,27 +62,49 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
         detailsArea.setText("Choose Track or View on a baggage card to see its details.");
         detailsArea.setWrapStyleWord(true);
         detailsScrollPane.setViewportView(detailsArea);
-        detailsPanel.add(detailsScrollPane, java.awt.BorderLayout.CENTER);
 
         actionBar.setBackground(new java.awt.Color(0, 34, 41));
         actionBar.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 4));
-        detailsPanel.add(actionBar, java.awt.BorderLayout.SOUTH);
-        contentPanel.add(detailsPanel, java.awt.BorderLayout.SOUTH);
+        javax.swing.GroupLayout detailsPanelLayout = new javax.swing.GroupLayout(detailsPanel);
+        detailsPanel.setLayout(detailsPanelLayout);
+        detailsPanelLayout.setHorizontalGroup(detailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(detailsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 850, Short.MAX_VALUE)
+                .addComponent(actionBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+        detailsPanelLayout.setVerticalGroup(detailsPanelLayout.createSequentialGroup()
+                .addComponent(detailsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE)
+                .addGap(8, 8, 8)
+                .addComponent(actionBar, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE));
 
-        getContentPane().setLayout(new java.awt.BorderLayout());
-        getContentPane().add(contentPanel, java.awt.BorderLayout.CENTER);
+        javax.swing.GroupLayout contentPanelLayout = new javax.swing.GroupLayout(contentPanel);
+        contentPanel.setLayout(contentPanelLayout);
+        contentPanelLayout.setHorizontalGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(contentPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(heading)
+                                .addComponent(cardsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 850, Short.MAX_VALUE)
+                                .addComponent(detailsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap()));
+        contentPanelLayout.setVerticalGroup(contentPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(heading)
+                .addGap(12, 12, 12)
+                .addComponent(cardsScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addComponent(detailsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE));
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
         pack();
         setSize(900, 700);
     }// </editor-fold>//GEN-END:initComponents
 
     private void loadBaggage() {
         try {
-            Passenger passenger = new PassengerDAO().findByPersonID(person.getPersonID());
-            if (passenger == null) {
-                showError("Passenger profile not found.");
-                return;
-            }
-
             List<Baggage> bags = new BaggageDAO().findAllByPassengerID(passenger.getPassengerID());
             if (bags.isEmpty()) {
                 javax.swing.JLabel emptyLabel = new javax.swing.JLabel("No baggage has been registered yet.");

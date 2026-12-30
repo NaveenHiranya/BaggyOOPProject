@@ -243,8 +243,8 @@ public class PassengerDashboard extends javax.swing.JFrame {
         }
     }
 
-    public void showAllBaggages(Person person) {
-        PassengerBaggageListFrame frame = new PassengerBaggageListFrame(person);
+    public void showAllBaggages() {
+        PassengerBaggageListFrame frame = new PassengerBaggageListFrame(currentPassenger);
         frame.setLocationRelativeTo(this);
         frame.setVisible(true);
     }
@@ -334,7 +334,7 @@ public class PassengerDashboard extends javax.swing.JFrame {
 
                 showAllButton.setFont(new java.awt.Font("Segoe UI", 1, 14));
                 showAllButton.setForeground(new java.awt.Color(255, 255, 255));
-                showAllButton.addActionListener(event -> showAllBaggages(currentPerson));
+                showAllButton.addActionListener(event -> showAllBaggages());
 
                 showAllPannel.add(showAllButton);
             }
