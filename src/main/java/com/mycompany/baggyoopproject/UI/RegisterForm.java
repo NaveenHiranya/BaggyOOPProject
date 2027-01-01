@@ -372,10 +372,9 @@ public class RegisterForm extends javax.swing.JPanel {
 
             new PersonDAO().storePerson(person, passwordHash);
 
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Registration successful"
-            );
+            RegistrationSuccessFrame.show(this,
+                    "Account details saved",
+                    "Continue to complete the passenger or employee profile.");
 
             if ("Passenger".equals(role)) {
                 mainFrame.showScreen("passengerRegister", person);

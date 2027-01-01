@@ -286,9 +286,10 @@ private final java.util.List<Flight> selectedFlights
             if (dao.saveBaggage(baggage)) {
                 dao.saveBaggageFlights(tagNumber, selectedFlights);
 
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Baggage registered. Tag number: " + tagNumber
-                );
+                RegistrationSuccessFrame.show(this,
+                        "Baggage registered successfully",
+                        "Save this tag number for baggage tracking.",
+                        "Baggage tag number", tagNumber);
                 this.dispose();
             }
         } catch (NumberFormatException ex) {
