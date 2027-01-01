@@ -22,6 +22,7 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
             com.mycompany.baggyoopproject.Models.Person person) {
         initComponents();
         this.currentPerson = person;
+        loadAvailableChoices();
     }
 
     @SuppressWarnings("unchecked")
@@ -31,7 +32,7 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         UpdateBaggageLabel = new javax.swing.JLabel();
         TagNumberLabel = new javax.swing.JLabel();
-        FlightTextFIeld = new RoundedTextField();
+        FlightComboBox = new javax.swing.JComboBox<>();
         StatusLabel = new javax.swing.JLabel();
         StatusComboBox = new javax.swing.JComboBox<>();
         FlightLabel = new javax.swing.JLabel();
@@ -39,11 +40,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
         SelectedLocationLabel = new javax.swing.JLabel();
         TagNumberTextField = new RoundedTextField();
         RemarksTextField = new RoundedTextField();
-        LocationTextField = new RoundedTextField();
+        LocationComboBox = new javax.swing.JComboBox<>();
         LocationLabel = new javax.swing.JLabel();
         SelectedFlightLabel = new javax.swing.JLabel();
-        FlightAddBtn = new RoundedButton("");
-        LocatonAddBtn = new RoundedButton("");
         UpdateBtn = new RoundedButton("");
         jScrollPane1 = new javax.swing.JScrollPane();
         BaggageInfText = new RoundedTextArea();
@@ -88,11 +87,8 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
         SelectedFlightLabel.setForeground(new java.awt.Color(255, 255, 255));
         SelectedFlightLabel.setText("Selected Flight:");
 
-        FlightAddBtn.setText("+");
-        FlightAddBtn.addActionListener(this::FlightAddBtnActionPerformed);
-
-        LocatonAddBtn.setText("+");
-        LocatonAddBtn.addActionListener(this::LocatonAddBtnActionPerformed);
+        FlightComboBox.addActionListener(this::FlightComboBoxActionPerformed);
+        LocationComboBox.addActionListener(this::LocationComboBoxActionPerformed);
 
         UpdateBtn.setBackground(new java.awt.Color(0, 184, 144));
         UpdateBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -126,14 +122,8 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                     .addComponent(TagNumberLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(SelectedLocationLabel)
                     .addComponent(RemarksTextField)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(LocationTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(LocatonAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(FlightTextFIeld, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(FlightAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(LocationComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(FlightComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane1)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(TagNumberTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -161,17 +151,13 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(FlightLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(FlightAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(FlightTextFIeld, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(FlightComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(SelectedFlightLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(LocationLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LocationTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(LocatonAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(LocationComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(SelectedLocationLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -196,74 +182,83 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    private String selectedFlightID;
-    private String selectedLocationID;
-    private void FlightAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FlightAddBtnActionPerformed
-        String flightNumber = FlightTextFIeld.getText().trim();
-
-        if (flightNumber.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Enter a flight number.");
-            return;
-        }
-
+    private void loadAvailableChoices() {
+        javax.swing.DefaultComboBoxModel<FlightChoice> flightModel = new javax.swing.DefaultComboBoxModel<>();
+        flightModel.addElement(new FlightChoice(null));
         try {
-            Flight flight = new FlightDAO().findByFlightNumber(flightNumber);
-
-            if (flight == null) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Flight not found.");
-                return;
+            for (Flight flight : new FlightDAO().findAll()) {
+                flightModel.addElement(new FlightChoice(flight));
             }
-
-            selectedFlightID = flight.getFlightID();
-            SelectedFlightLabel.setText(
-                    "Selected Flight: " + flight.getFlightNumber()
-            );
-            FlightTextFIeld.setText("");
-
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            showLoadError("Could not load flights: " + ex.getMessage());
         }
-    }//GEN-LAST:event_FlightAddBtnActionPerformed
+        FlightComboBox.setModel(flightModel);
+        FlightComboBox.setSelectedIndex(0);
 
-    private void LocatonAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LocatonAddBtnActionPerformed
-        String locationCode = LocationTextField.getText().trim();
-
-        if (locationCode.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Enter a location code.");
-            return;
-        }
-
+        javax.swing.DefaultComboBoxModel<LocationChoice> locationModel = new javax.swing.DefaultComboBoxModel<>();
+        locationModel.addElement(new LocationChoice(null));
         try {
-            Location location
-                    = new LocationDAO().findByLocationCode(locationCode);
-
-            if (location == null) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Location not found.");
-                return;
+            for (Location location : new LocationDAO().findAll()) {
+                locationModel.addElement(new LocationChoice(location));
             }
-
-            selectedLocationID = location.getLocationID();
-            SelectedLocationLabel.setText(
-                    "Selected Location: " + location.getLocationCode()
-            );
-            LocationTextField.setText("");
-
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            showLoadError("Could not load locations: " + ex.getMessage());
         }
-    }//GEN-LAST:event_LocatonAddBtnActionPerformed
+        LocationComboBox.setModel(locationModel);
+        LocationComboBox.setSelectedIndex(0);
+    }
+
+    private void showLoadError(String message) {
+        javax.swing.JOptionPane.showMessageDialog(this, message,
+                "Database error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    private static final class FlightChoice {
+        private final Flight flight;
+        private FlightChoice(Flight flight) { this.flight = flight; }
+        @Override
+        public String toString() {
+            if (flight == null) return "Select a flight";
+            String date = flight.getDepartureDate() == null ? "Date unavailable" : flight.getDepartureDate();
+            return flight.getFlightNumber() + " — " + date;
+        }
+    }
+
+    private static final class LocationChoice {
+        private final Location location;
+        private LocationChoice(Location location) { this.location = location; }
+        @Override
+        public String toString() {
+            return location == null ? "Select a location"
+                    : location.getLocationCode() + " — " + location.getLocationName();
+        }
+    }
+
+    private void FlightComboBoxActionPerformed(java.awt.event.ActionEvent evt) {
+        FlightChoice choice = (FlightChoice) FlightComboBox.getSelectedItem();
+        SelectedFlightLabel.setText(choice == null || choice.flight == null
+                ? "Selected Flight: None"
+                : "Selected Flight: " + choice.flight.getFlightNumber());
+    }
+
+    private void LocationComboBoxActionPerformed(java.awt.event.ActionEvent evt) {
+        LocationChoice choice = (LocationChoice) LocationComboBox.getSelectedItem();
+        SelectedLocationLabel.setText(choice == null || choice.location == null
+                ? "Selected Location: None"
+                : "Selected Location: " + choice.location.getLocationCode());
+    }
 
     private void UpdateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateBtnActionPerformed
         String tagNumber = TagNumberTextField.getText().trim();
         String status = (String) StatusComboBox.getSelectedItem();
         String remarks = RemarksTextField.getText().trim();
+        FlightChoice flightChoice = (FlightChoice) FlightComboBox.getSelectedItem();
+        LocationChoice locationChoice = (LocationChoice) LocationComboBox.getSelectedItem();
+        Flight flight = flightChoice == null ? null : flightChoice.flight;
+        Location location = locationChoice == null ? null : locationChoice.location;
 
         if (tagNumber.isEmpty() || status == null
-                || selectedFlightID == null || selectedLocationID == null
+                || flight == null || location == null
                 || currentPerson == null) {
             javax.swing.JOptionPane.showMessageDialog(
                     this, "Enter a baggage tag and select a flight and location."
@@ -279,9 +274,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                     trackingID,
                     tagNumber,
                     currentPerson.getPersonID(), // Person ID used as updaterID
-                    selectedFlightID,
+                    flight.getFlightID(),
                     status,
-                    selectedLocationID,
+                    location.getLocationID(),
                     remarks
             );
 
@@ -337,12 +332,10 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextArea BaggageInfText;
     private javax.swing.JButton BaggageInfoAddBtn;
-    private javax.swing.JButton FlightAddBtn;
+    private javax.swing.JComboBox<FlightChoice> FlightComboBox;
     private javax.swing.JLabel FlightLabel;
-    private javax.swing.JTextField FlightTextFIeld;
+    private javax.swing.JComboBox<LocationChoice> LocationComboBox;
     private javax.swing.JLabel LocationLabel;
-    private javax.swing.JTextField LocationTextField;
-    private javax.swing.JButton LocatonAddBtn;
     private javax.swing.JLabel RemarksLabel;
     private javax.swing.JTextField RemarksTextField;
     private javax.swing.JLabel SelectedFlightLabel;
