@@ -3,15 +3,6 @@ package com.mycompany.baggyoopproject.UI;
 
 import com.mycompany.baggyoopproject.Models.Person;
 import com.mycompany.baggyoopproject.Models.Employee;
-import com.mycompany.baggyoopproject.Models.Baggage;
-import com.mycompany.baggyoopproject.Database.BaggageDAO;
-import com.mycompany.baggyoopproject.Models.TrackingRecord;
-import com.mycompany.baggyoopproject.Database.TrackingRecordDAO;
-import com.mycompany.baggyoopproject.Database.DatabaseConnection;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.sql.*;
 
 /**
  *
@@ -43,7 +34,7 @@ public class EmployeeDashboard extends javax.swing.JFrame {
 
     //Administrator, service, handler
     public void openLostReportsFrame() {
-        EmployeeLostReportsFrame frame = new EmployeeLostReportsFrame();
+        EmployeeLostReportsFrame frame = new EmployeeLostReportsFrame(currentEmployee);
         frame.setLocationRelativeTo(this);
         frame.setVisible(true);
     }
@@ -60,137 +51,9 @@ public class EmployeeDashboard extends javax.swing.JFrame {
         registrationFrame.setVisible(true);
     }
 
-    private void ManageBaggage() {
-
-        JFrame frame = new JFrame("Manage Baggages");
-
-        frame.setSize(1100, 600);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
-        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
-        JLabel title = new JLabel("Manage Registered Baggages");
-        title.setFont(new Font("Arial", Font.BOLD, 24));
-
-        mainPanel.add(title, BorderLayout.NORTH);
-
-        // Table columns
-        String[] columns = {
-            "Tag Number",
-            "Passenger ID",
-            "Weight",
-            "Status",
-            "Location",
-            "Registered At"
-        };
-
-        DefaultTableModel model = new DefaultTableModel(columns, 0) {
-
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-
-        JTable table = new JTable(model);
-        table.setRowHeight(35);
-
-        JScrollPane scrollPane = new JScrollPane(table);
-        mainPanel.add(scrollPane, BorderLayout.CENTER);
-
-        // Remove button
-        JButton removeButton = new JButton("Remove Selected Baggage");
-
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        bottomPanel.add(removeButton);
-
-        mainPanel.add(bottomPanel, BorderLayout.SOUTH);
-
-        // Load baggage records from database
-        try (
-                Connection connection = DatabaseConnection.getConnection(); PreparedStatement pst = connection.prepareStatement(
-                "SELECT tagNumber, passengerID, weight, status, "
-                + "currentLocationID, registeredAt "
-                + "FROM Baggage ORDER BY registeredAt DESC"
-        ); ResultSet rs = pst.executeQuery()) {
-
-            while (rs.next()) {
-
-                model.addRow(new Object[]{
-                    rs.getString("tagNumber"),
-                    rs.getString("passengerID"),
-                    rs.getBigDecimal("weight"),
-                    rs.getString("status"),
-                    rs.getString("currentLocationID"),
-                    rs.getTimestamp("registeredAt")
-                });
-            }
-
-        } catch (SQLException e) {
-
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
-        }
-
-        // Remove selected baggage
-        removeButton.addActionListener(e -> {
-
-            int selectedRow = table.getSelectedRow();
-
-            if (selectedRow == -1) {
-
-                JOptionPane.showMessageDialog(
-                        frame,
-                        "Please select a baggage record."
-                );
-
-                return;
-            }
-
-            int modelRow = table.convertRowIndexToModel(selectedRow);
-
-            String tagNumber = model.getValueAt(modelRow, 0).toString();
-
-            int confirm = JOptionPane.showConfirmDialog(
-                    frame,
-                    "Are you sure you want to remove baggage " + tagNumber + "?\n"
-                    + "Related tracking records, flight records and lost baggage reports "
-                    + "will also be deleted.",
-                    "Confirm Removal",
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.WARNING_MESSAGE
-            );
-
-            if (confirm == JOptionPane.YES_OPTION) {
-
-                try {
-
-                    // Delete baggage using BaggageDAO
-                    BaggageDAO baggageDAO = new BaggageDAO();
-
-                    baggageDAO.deleteBaggage(tagNumber);
-
-                    // Remove row from JTable only after successful database deletion
-                    model.removeRow(modelRow);
-
-                    JOptionPane.showMessageDialog(
-                            frame,
-                            "Baggage " + tagNumber + " successfully removed."
-                    );
-
-                } catch (SQLException ex) {
-
-                    SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-                    Error.setLocationRelativeTo(this);
-                    Error.setVisible(true);
-                }
-            }
-        });
-
-        frame.add(mainPanel);
+    private void openManageBaggageFrame() {
+        AdminManageBaggageFrame frame = new AdminManageBaggageFrame();
+        frame.setLocationRelativeTo(this);
         frame.setVisible(true);
     }
 
@@ -289,7 +152,7 @@ public class EmployeeDashboard extends javax.swing.JFrame {
             Body.add(card);
 
             DashboardButtonCard card2
-                    = new DashboardButtonCard("Manage Baggages", this::ManageBaggage);
+                    = new DashboardButtonCard("Manage Baggages", this::openManageBaggageFrame);
 
             card2.setPreferredSize(new java.awt.Dimension(251, 292));
             Body.add(card2);

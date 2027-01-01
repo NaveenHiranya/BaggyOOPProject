@@ -60,16 +60,8 @@
                       <Component id="TagNumberLabel" min="-2" pref="107" max="-2" attributes="0"/>
                       <Component id="SelectedLocationLabel" alignment="0" min="-2" max="-2" attributes="0"/>
                       <Component id="RemarksTextField" alignment="0" max="32767" attributes="0"/>
-                      <Group type="102" alignment="0" attributes="0">
-                          <Component id="LocationTextField" min="-2" pref="326" max="-2" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="LocatonAddBtn" max="32767" attributes="0"/>
-                      </Group>
-                      <Group type="102" alignment="0" attributes="0">
-                          <Component id="FlightTextFIeld" min="-2" pref="326" max="-2" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="FlightAddBtn" min="-2" pref="52" max="-2" attributes="0"/>
-                      </Group>
+                      <Component id="LocationComboBox" min="0" pref="384" max="32767" attributes="0"/>
+                      <Component id="FlightComboBox" min="0" pref="326" max="32767" attributes="0"/>
                       <Component id="jScrollPane1" max="32767" attributes="0"/>
                       <Group type="102" alignment="0" attributes="0">
                           <Component id="TagNumberTextField" min="-2" pref="327" max="-2" attributes="0"/>
@@ -102,19 +94,13 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="FlightLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="FlightAddBtn" min="-2" pref="40" max="-2" attributes="0"/>
-                      <Component id="FlightTextFIeld" alignment="1" min="-2" pref="40" max="-2" attributes="0"/>
-                  </Group>
+                  <Component id="FlightComboBox" min="-2" pref="40" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="SelectedFlightLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="LocationLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="LocationTextField" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                      <Component id="LocatonAddBtn" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                  </Group>
+                  <Component id="LocationComboBox" min="-2" pref="40" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="SelectedLocationLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -151,11 +137,7 @@
             <Property name="text" type="java.lang.String" value="Tag Number"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="FlightTextFIeld">
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedTextField()"/>
-          </AuxValues>
-        </Component>
+        <Component class="javax.swing.JComboBox" name="FlightComboBox"><Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="FlightComboBoxActionPerformed"/></Events><AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;FlightChoice&gt;"/></AuxValues></Component>
         <Component class="javax.swing.JLabel" name="StatusLabel">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -228,11 +210,7 @@
             <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedTextField()"/>
           </AuxValues>
         </Component>
-        <Component class="javax.swing.JTextField" name="LocationTextField">
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedTextField()"/>
-          </AuxValues>
-        </Component>
+        <Component class="javax.swing.JComboBox" name="LocationComboBox"><Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LocationComboBoxActionPerformed"/></Events><AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;LocationChoice&gt;"/></AuxValues></Component>
         <Component class="javax.swing.JLabel" name="LocationLabel">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -255,28 +233,8 @@
             <Property name="text" type="java.lang.String" value="Selected Flight:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="FlightAddBtn">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="+"/>
-          </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="FlightAddBtnActionPerformed"/>
-          </Events>
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedButton(&quot;&quot;)"/>
-          </AuxValues>
-        </Component>
-        <Component class="javax.swing.JButton" name="LocatonAddBtn">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="+"/>
-          </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LocatonAddBtnActionPerformed"/>
-          </Events>
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedButton(&quot;&quot;)"/>
-          </AuxValues>
-        </Component>
+        
+        
         <Component class="javax.swing.JButton" name="UpdateBtn">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">

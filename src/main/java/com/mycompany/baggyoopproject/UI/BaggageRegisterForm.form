@@ -46,17 +46,13 @@
                           <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
-                                  <Component id="FlightsTextField" min="-2" pref="289" max="-2" attributes="0"/>
+                                  <Component id="FlightsComboBox" min="-2" pref="289" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="FlightsAddBtn" min="-2" pref="49" max="-2" attributes="0"/>
                               </Group>
                               <Component id="SelectedLocationLabel" min="-2" max="-2" attributes="0"/>
                               <Component id="SubmitBtn" min="-2" pref="344" max="-2" attributes="0"/>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Component id="LocationTextField" min="-2" pref="289" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="LocationAddBtn" min="-2" pref="49" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="LocationComboBox" alignment="0" min="-2" pref="344" max="-2" attributes="0"/>
                               <Component id="LocationsLabel" alignment="0" min="-2" max="-2" attributes="0"/>
                               <Component id="jScrollPane1" alignment="0" min="-2" pref="344" max="-2" attributes="0"/>
                               <Component id="FlightsLabel" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -94,7 +90,7 @@
                   <Component id="FlightsLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="FlightsTextField" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                      <Component id="FlightsComboBox" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
                       <Component id="FlightsAddBtn" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
@@ -102,10 +98,7 @@
                   <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
                   <Component id="LocationsLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="7" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="LocationAddBtn" min="-2" pref="37" max="-2" attributes="0"/>
-                      <Component id="LocationTextField" min="-2" pref="37" max="-2" attributes="0"/>
-                  </Group>
+                  <Component id="LocationComboBox" min="-2" pref="37" max="-2" attributes="0"/>
                   <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
                   <Component id="SelectedLocationLabel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="12" pref="12" max="-2" attributes="0"/>
@@ -217,10 +210,8 @@
             <Property name="text" type="java.lang.String" value="Location"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="FlightsTextField">
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedTextField()"/>
-          </AuxValues>
+        <Component class="javax.swing.JComboBox" name="FlightsComboBox">
+          <AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;FlightChoice&gt;"/></AuxValues>
         </Component>
         <Container class="javax.swing.JScrollPane" name="jScrollPane1">
           <AuxValues>
@@ -240,24 +231,9 @@
             </Component>
           </SubComponents>
         </Container>
-        <Component class="javax.swing.JTextField" name="LocationTextField">
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedTextField()"/>
-          </AuxValues>
-        </Component>
-        <Component class="javax.swing.JButton" name="LocationAddBtn">
-          <Properties>
-            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Segoe UI" size="14" style="1"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="+"/>
-          </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LocationAddBtnActionPerformed"/>
-          </Events>
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new RoundedButton(&quot;&quot;)"/>
-          </AuxValues>
+        <Component class="javax.swing.JComboBox" name="LocationComboBox">
+          <AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;LocationChoice&gt;"/></AuxValues>
+          <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LocationComboBoxActionPerformed"/></Events>
         </Component>
         <Component class="javax.swing.JLabel" name="SelectedLocationLabel">
           <Properties>
