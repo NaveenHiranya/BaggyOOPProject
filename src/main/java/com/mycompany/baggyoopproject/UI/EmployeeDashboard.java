@@ -34,7 +34,7 @@ public class EmployeeDashboard extends javax.swing.JFrame {
 
     //Administrator, service, handler
     public void openLostReportsFrame() {
-        EmployeeLostReportsFrame frame = new EmployeeLostReportsFrame();
+        EmployeeLostReportsFrame frame = new EmployeeLostReportsFrame(currentEmployee);
         frame.setLocationRelativeTo(this);
         frame.setVisible(true);
     }
