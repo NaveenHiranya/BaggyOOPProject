@@ -241,14 +241,18 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
     private void FlightsAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FlightsAddBtnActionPerformed
         FlightChoice choice = (FlightChoice) FlightsComboBox.getSelectedItem();
         if (choice == null || choice.flight == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Select a flight first.");
+            AlertFrame alert = new AlertFrame("Select a flight first");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
         Flight flight = choice.flight;
         boolean alreadyAdded = selectedFlights.stream()
                 .anyMatch(selected -> selected.getFlightID().equals(flight.getFlightID()));
         if (alreadyAdded) {
-            javax.swing.JOptionPane.showMessageDialog(this, "That flight is already added.");
+            AlertFrame alert = new AlertFrame("That flight is already added");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
         selectedFlights.add(flight);
@@ -270,18 +274,18 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
 
         if (passengerID.isEmpty() || weightText.isEmpty()
                 || location == null || status == null) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Enter passenger ID, weight, status, and select a location."
-            );
+            AlertFrame alert = new AlertFrame("Enter passenger ID, weight, status, and location");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
 
         try {
             double weight = Double.parseDouble(weightText);
             if (weight <= 0) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Weight must be greater than zero."
-                );
+                AlertFrame alert = new AlertFrame("Weight must be greater than zero");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
                 return;
             }
 
@@ -304,9 +308,9 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
                 this.dispose();
             }
         } catch (NumberFormatException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Enter a valid number for weight."
-            );
+            AlertFrame alert = new AlertFrame("Enter a valid number for weight");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         } catch (java.sql.SQLException ex) {
             AlertFrame alert = new AlertFrame("Database error");
             alert.setLocationRelativeTo(this);

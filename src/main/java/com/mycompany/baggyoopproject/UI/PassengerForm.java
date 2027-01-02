@@ -101,9 +101,9 @@ public class PassengerForm extends javax.swing.JPanel {
         String nationality = NationaltyTextField.getText().trim();
 
         if (passport.isEmpty() || nationality.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Enter your passport number and nationality."
-            );
+            AlertFrame alert = new AlertFrame("Enter your passport number and nationality");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
 

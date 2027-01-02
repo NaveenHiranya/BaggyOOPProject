@@ -102,9 +102,9 @@ public class EmployeeForm extends javax.swing.JPanel {
         String shift = (String) ShiftComboBox.getSelectedItem();
 
         if (roleName == null || shift == null) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Select a role and shift."
-            );
+            AlertFrame alert = new AlertFrame("Select a role and shift");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
 

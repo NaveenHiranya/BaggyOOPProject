@@ -166,10 +166,9 @@ public class EmployeeDashboard extends javax.swing.JFrame {
             Body.repaint();
 
         } else {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Something went wrong"
-            );
+            AlertFrame alert = new AlertFrame("Something went wrong");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }
 

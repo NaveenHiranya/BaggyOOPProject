@@ -384,7 +384,9 @@ public class RegisterForm extends javax.swing.JPanel {
 
         } catch (InputValidation e) {
 
-            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+            AlertFrame alert = new AlertFrame(e.getMessage());
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
 
         } catch (java.sql.SQLException ex) {
             String errorName = "23000".equals(ex.getSQLState())

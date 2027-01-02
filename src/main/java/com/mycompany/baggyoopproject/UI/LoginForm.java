@@ -201,10 +201,14 @@ public class LoginForm extends javax.swing.JPanel {
 
         } catch (InputValidation e) {
 
-            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+            AlertFrame alert = new AlertFrame(e.getMessage());
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
 
         } catch(DBRecordException e){
-            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+            AlertFrame alert = new AlertFrame(e.getMessage());
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
         catch (java.sql.SQLException ex) {
             AlertFrame alert = new AlertFrame("Database error");

@@ -159,7 +159,9 @@ import com.mycompany.baggyoopproject.Models.TrackingRecord;
         String tagNumber = BaggageTagNumTextField.getText().trim();
 
         if (tagNumber.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog( this,"Enter a baggage tag number.");
+            AlertFrame alert = new AlertFrame("Enter a baggage tag number");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             BaggageTagNumTextField.requestFocusInWindow();
             return;
         }

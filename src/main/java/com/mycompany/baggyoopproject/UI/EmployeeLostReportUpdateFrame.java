@@ -68,7 +68,9 @@ public class EmployeeLostReportUpdateFrame extends javax.swing.JFrame {
                 ? null : selected.employee.getEmployeeID();
         String status = (String) statusComboBox.getSelectedItem();
         if (status == null || status.isBlank()) {
-            JOptionPane.showMessageDialog(this, "Please select a report status.");
+            AlertFrame alert = new AlertFrame("Please select a report status");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
         if ("Resolved".equalsIgnoreCase(status) && !"Resolved".equalsIgnoreCase(report.getStatus())
@@ -83,7 +85,9 @@ public class EmployeeLostReportUpdateFrame extends javax.swing.JFrame {
                 }
                 dispose();
             } else {
-                JOptionPane.showMessageDialog(this, "No report was updated.");
+                AlertFrame alert = new AlertFrame("No report was updated");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
             }
         } catch (java.sql.SQLException ex) {
             AlertFrame alert = new AlertFrame("Database error");

@@ -66,7 +66,9 @@ public class AdminManageBaggageFrame extends javax.swing.JFrame {
     private void removeSelectedBaggage() {
         int selectedRow = baggageTable.getSelectedRow();
         if (selectedRow < 0) {
-            JOptionPane.showMessageDialog(this, "Please select a baggage record.");
+            AlertFrame alert = new AlertFrame("Please select a baggage record");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
         int modelRow = baggageTable.convertRowIndexToModel(selectedRow);

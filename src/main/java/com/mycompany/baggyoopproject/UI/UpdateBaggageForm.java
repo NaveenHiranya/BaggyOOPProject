@@ -261,9 +261,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
         if (tagNumber.isEmpty() || status == null
                 || flight == null || location == null
                 || currentPerson == null) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Enter a baggage tag and select a flight and location."
-            );
+            AlertFrame alert = new AlertFrame("Enter a baggage tag and select a flight and location");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
 

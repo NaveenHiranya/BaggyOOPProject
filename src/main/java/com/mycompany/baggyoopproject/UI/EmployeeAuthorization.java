@@ -144,8 +144,9 @@ public class EmployeeAuthorization extends javax.swing.JFrame {
         String name = NameTextField.getText().trim();
         char[] passwordChars = PasswordTextField.getPassword();
         if (name.isEmpty() || passwordChars.length == 0) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Enter both the authorization name and password.");
+            AlertFrame alert = new AlertFrame("Enter both the authorization name and password");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
             return;
         }
 
@@ -156,9 +157,9 @@ public class EmployeeAuthorization extends javax.swing.JFrame {
                 dispose();
             } else {
                 PasswordTextField.setText("");
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Invalid authorization details.",
-                        "Authorization failed", javax.swing.JOptionPane.WARNING_MESSAGE);
+                AlertFrame alert = new AlertFrame("Invalid authorization details");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
             }
         } catch (SQLException ex) {
             AlertFrame alert = new AlertFrame("Database error");
