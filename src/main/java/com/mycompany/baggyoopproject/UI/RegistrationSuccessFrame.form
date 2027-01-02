@@ -5,10 +5,7 @@
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/><AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/><AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/><AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/><AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/><AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/><AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/><AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/><AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
   </AuxValues>
-  <Layout>
-    <DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Component id="contentPanel" max="32767" attributes="0"/></Group></DimensionLayout>
-    <DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Component id="contentPanel" max="32767" attributes="0"/></Group></DimensionLayout>
-  </Layout>
+  <Layout><DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Component id="contentPanel" max="32767" attributes="0"/></Group></DimensionLayout><DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Component id="contentPanel" max="32767" attributes="0"/></Group></DimensionLayout></Layout>
   <SubComponents>
     <Container class="javax.swing.JPanel" name="contentPanel">
       <Properties><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="29" green="22" red="0" type="rgb"/></Property></Properties>
@@ -20,15 +17,8 @@
         <Container class="javax.swing.JPanel" name="cardPanel">
           <Properties><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="3d" green="34" red="0" type="rgb"/></Property></Properties>
           <Layout>
-            <DimensionLayout dim="0">
-              <Group type="103" groupAlignment="0" attributes="0">
-                <Component id="headingLabel" pref="500" max="32767" attributes="0"/><Component id="messageLabel" max="32767" attributes="0"/><Component id="referenceTitleLabel" max="32767" attributes="0"/><Component id="referenceValueLabel" max="32767" attributes="0"/>
-                <Group type="102" alignment="1" attributes="0"><EmptySpace pref="0" max="32767" attributes="0"/><Component id="doneButton" min="-2" pref="100" max="-2" attributes="0"/><EmptySpace min="10" pref="10" max="-2" attributes="0"/><Component id="copyButton" min="-2" pref="170" max="-2" attributes="0"/></Group>
-              </Group>
-            </DimensionLayout>
-            <DimensionLayout dim="1">
-              <Group type="103" groupAlignment="0" attributes="0"><Group type="102" attributes="0"><Component id="headingLabel" min="-2" max="-2" attributes="0"/><EmptySpace min="8" pref="8" max="-2" attributes="0"/><Component id="messageLabel" min="-2" max="-2" attributes="0"/><EmptySpace min="12" pref="12" max="-2" attributes="0"/><Component id="referenceTitleLabel" min="-2" max="-2" attributes="0"/><EmptySpace min="5" pref="5" max="-2" attributes="0"/><Component id="referenceValueLabel" min="-2" pref="76" max="-2" attributes="0"/><EmptySpace min="16" pref="16" max="-2" attributes="0"/><Group type="103" groupAlignment="3" attributes="0"><Component id="doneButton" alignment="3" min="-2" pref="40" max="-2" attributes="0"/><Component id="copyButton" alignment="3" min="-2" pref="40" max="-2" attributes="0"/></Group></Group></Group>
-            </DimensionLayout>
+            <DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Component id="headingLabel" pref="500" max="32767" attributes="0"/><Component id="messageLabel" max="32767" attributes="0"/><Component id="referenceTitleLabel" max="32767" attributes="0"/><Component id="referenceValueLabel" max="32767" attributes="0"/><Group type="102" alignment="1" attributes="0"><EmptySpace pref="0" max="32767" attributes="0"/><Component id="doneButton" min="-2" pref="100" max="-2" attributes="0"/><EmptySpace min="10" pref="10" max="-2" attributes="0"/><Component id="copyButton" min="-2" pref="170" max="-2" attributes="0"/></Group></Group></DimensionLayout>
+            <DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" attributes="0"><Component id="headingLabel" min="-2" max="-2" attributes="0"/><EmptySpace min="8" pref="8" max="-2" attributes="0"/><Component id="messageLabel" min="-2" max="-2" attributes="0"/><EmptySpace min="12" pref="12" max="-2" attributes="0"/><Component id="referenceTitleLabel" min="-2" max="-2" attributes="0"/><EmptySpace min="5" pref="5" max="-2" attributes="0"/><Component id="referenceValueLabel" min="-2" pref="76" max="-2" attributes="0"/><EmptySpace min="16" pref="16" max="-2" attributes="0"/><Group type="103" groupAlignment="3" attributes="0"><Component id="doneButton" alignment="3" min="-2" pref="40" max="-2" attributes="0"/><Component id="copyButton" alignment="3" min="-2" pref="40" max="-2" attributes="0"/></Group></Group></Group></DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="headingLabel"><Properties><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="25" style="1"/></Property><Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property><Property name="horizontalAlignment" type="int" value="0"/><Property name="text" type="java.lang.String" value="Registration successful"/></Properties></Component>

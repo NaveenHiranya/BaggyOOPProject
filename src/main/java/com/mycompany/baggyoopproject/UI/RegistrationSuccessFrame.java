@@ -8,7 +8,7 @@ import java.awt.datatransfer.StringSelection;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
-/** Reusable success window for registration flows, with optional copyable reference text. */
+/** Shared success window for registration flows, with optional copyable reference text. */
 public class RegistrationSuccessFrame extends javax.swing.JFrame {
 
     private String referenceValue;
@@ -23,18 +23,18 @@ public class RegistrationSuccessFrame extends javax.swing.JFrame {
         headingLabel.setText(heading);
         messageLabel.setText(message);
         this.referenceValue = referenceValue;
-        boolean hasReference = referenceValue != null && !referenceValue.isBlank();
-        referenceTitleLabel.setVisible(hasReference);
-        referenceValueLabel.setVisible(hasReference);
-        copyButton.setVisible(hasReference);
-        if (hasReference) {
+        boolean showReference = referenceValue != null && !referenceValue.isBlank();
+        referenceTitleLabel.setVisible(showReference);
+        referenceValueLabel.setVisible(showReference);
+        copyButton.setVisible(showReference);
+        if (showReference) {
             referenceTitleLabel.setText(referenceLabel == null || referenceLabel.isBlank()
                     ? "Reference" : referenceLabel);
             referenceValueLabel.setText(referenceValue);
         }
         pack();
         setMinimumSize(new java.awt.Dimension(540, 270));
-        setSize(640, hasReference ? 350 : 300);
+        setSize(640, showReference ? 350 : 300);
         setLocationRelativeTo(null);
     }
 
@@ -50,7 +50,7 @@ public class RegistrationSuccessFrame extends javax.swing.JFrame {
         frame.setVisible(true);
     }
 
-    private void copyReferenceValue() {
+    private void copyReference() {
         try {
             Toolkit.getDefaultToolkit().getSystemClipboard().setContents(
                     new StringSelection(referenceValue), null);
@@ -65,7 +65,7 @@ public class RegistrationSuccessFrame extends javax.swing.JFrame {
     }
 
     private void copyButtonActionPerformed(java.awt.event.ActionEvent event) {
-        copyReferenceValue();
+        copyReference();
     }
 
     private void doneButtonActionPerformed(java.awt.event.ActionEvent event) {
@@ -120,19 +120,19 @@ public class RegistrationSuccessFrame extends javax.swing.JFrame {
         doneButton.setText("Done");
         doneButton.addActionListener(this::doneButtonActionPerformed);
 
-        javax.swing.GroupLayout cardPanelLayout = new javax.swing.GroupLayout(cardPanel);
-        cardPanel.setLayout(cardPanelLayout);
-        cardPanelLayout.setHorizontalGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout cardLayout = new javax.swing.GroupLayout(cardPanel);
+        cardPanel.setLayout(cardLayout);
+        cardLayout.setHorizontalGroup(cardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(headingLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
             .addComponent(messageLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(referenceTitleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(referenceValueLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardPanelLayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardLayout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(doneButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addComponent(copyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)));
-        cardPanelLayout.setVerticalGroup(cardPanelLayout.createSequentialGroup()
+        cardLayout.setVerticalGroup(cardLayout.createSequentialGroup()
             .addComponent(headingLabel)
             .addGap(8, 8, 8)
             .addComponent(messageLabel)
@@ -141,19 +141,19 @@ public class RegistrationSuccessFrame extends javax.swing.JFrame {
             .addGap(5, 5, 5)
             .addComponent(referenceValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addGap(16, 16, 16)
-            .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+            .addGroup(cardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                 .addComponent(doneButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addComponent(copyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)));
 
-        javax.swing.GroupLayout contentPanelLayout = new javax.swing.GroupLayout(contentPanel);
-        contentPanel.setLayout(contentPanelLayout);
-        contentPanelLayout.setHorizontalGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(contentPanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout contentLayout = new javax.swing.GroupLayout(contentPanel);
+        contentPanel.setLayout(contentLayout);
+        contentLayout.setHorizontalGroup(contentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(contentLayout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(cardPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(24, 24, 24)));
-        contentPanelLayout.setVerticalGroup(contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(contentPanelLayout.createSequentialGroup()
+        contentLayout.setVerticalGroup(contentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(contentLayout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(cardPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(24, 24, 24)));
