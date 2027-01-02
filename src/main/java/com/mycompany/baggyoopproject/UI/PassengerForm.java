@@ -118,9 +118,9 @@ public class PassengerForm extends javax.swing.JPanel {
             );
 
             if (dao.savePassenger(passenger)) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Passenger registered."
-                );
+                RegistrationSuccessFrame.show(this,
+                        "Passenger registered successfully",
+                        "The passenger profile was saved.");
 
             }
             mainFrame.showScreen("passengerdashboard", currentPerson, passenger);

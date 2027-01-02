@@ -297,10 +297,10 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
 
             if (dao.saveBaggage(baggage)) {
                 dao.saveBaggageFlights(tagNumber, selectedFlights);
-                BaggageRegistrationSuccessFrame successFrame
-                        = new BaggageRegistrationSuccessFrame(tagNumber);
-                successFrame.setLocationRelativeTo(this);
-                successFrame.setVisible(true);
+                RegistrationSuccessFrame.show(this,
+                        "Baggage registered successfully",
+                        "Save this tag number for baggage tracking.",
+                        "Baggage tag number", tagNumber);
                 this.dispose();
             }
         } catch (NumberFormatException ex) {

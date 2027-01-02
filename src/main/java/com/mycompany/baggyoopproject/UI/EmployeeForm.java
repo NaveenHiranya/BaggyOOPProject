@@ -117,9 +117,9 @@ public class EmployeeForm extends javax.swing.JPanel {
                     = new Employee(employeeID, personID, roleName, shift);
 
             if (dao.saveEmployee(employee)) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Register Successful"
-                );
+                RegistrationSuccessFrame.show(this,
+                        "Employee registered successfully",
+                        "The employee profile was saved.");
             }
 
             mainFrame.showScreen("Employeedashboard", currentPerson, employee);
