@@ -65,7 +65,8 @@ public class LostBaggageReportDAO {
         SELECT r.reportID, r.tagNumber, r.passengerID, r.officerID,
                r.reason, r.status, r.reportDate, r.resolvedDate,
                passengerPerson.contactNo AS passengerContactNumber,
-               officerPerson.contactNo AS officerContactNumber
+               officerPerson.contactNo AS officerContactNumber,
+               officerPerson.name AS officerName
         FROM LostBaggageReport r
         LEFT JOIN Passenger pa ON pa.passengerID = r.passengerID
         LEFT JOIN Person passengerPerson ON passengerPerson.personID = pa.personID
@@ -89,7 +90,8 @@ public class LostBaggageReportDAO {
                         result.getTimestamp("reportDate"),
                         result.getTimestamp("resolvedDate"),
                         result.getString("passengerContactNumber"),
-                        result.getString("officerContactNumber")
+                        result.getString("officerContactNumber"),
+                        result.getString("officerName")
                 ));
             }
         }
@@ -103,7 +105,8 @@ public class LostBaggageReportDAO {
         String sql = """
         SELECT r.reportID, r.tagNumber, r.passengerID, r.officerID,
                r.reason, r.status, r.reportDate, r.resolvedDate,
-               officerPerson.contactNo AS officerContactNumber
+               officerPerson.contactNo AS officerContactNumber,
+               officerPerson.name AS officerName
         FROM LostBaggageReport r
         LEFT JOIN Employee officer ON officer.employeeID = r.officerID
         LEFT JOIN Person officerPerson ON officerPerson.personID = officer.personID
@@ -129,7 +132,8 @@ public class LostBaggageReportDAO {
                             result.getTimestamp("reportDate"),
                             result.getTimestamp("resolvedDate"),
                             null,
-                            result.getString("officerContactNumber")
+                            result.getString("officerContactNumber"),
+                            result.getString("officerName")
                     ));
                 }
             }

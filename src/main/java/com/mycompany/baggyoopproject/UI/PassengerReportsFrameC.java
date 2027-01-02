@@ -120,7 +120,10 @@ public class PassengerReportsFrameC extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private JPanel createReportCard(LostBaggageReport report) {
-        String officer = report.getOfficerID() == null ? "Unassigned" : report.getOfficerID();
+        String officer = report.getOfficerID() == null
+                ? "Unassigned"
+                : report.getOfficerID() + " - "
+                        + (report.getOfficerName() == null ? "Name unavailable" : report.getOfficerName());
         String resolved = report.getResolvedDate() == null ? "Pending" : report.getResolvedDate().toString();
         JPanel reportCard = new JPanel(new BorderLayout(0, 12));
         reportCard.setBackground(CARD_BACKGROUND);

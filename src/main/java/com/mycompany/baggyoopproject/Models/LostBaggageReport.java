@@ -16,6 +16,7 @@ public class LostBaggageReport {
     private final java.sql.Timestamp resolvedDate;
     private final String passengerContactNumber;
     private final String officerContactNumber;
+    private final String officerName;
 
     public LostBaggageReport(String reportID, String tagNumber,
                              String passengerID, String officerID,
@@ -50,6 +51,19 @@ public class LostBaggageReport {
                              java.sql.Timestamp resolvedDate,
                              String passengerContactNumber,
                              String officerContactNumber) {
+        this(reportID, tagNumber, passengerID, officerID, reason, status,
+                reportDate, resolvedDate, passengerContactNumber,
+                officerContactNumber, null);
+    }
+
+    public LostBaggageReport(String reportID, String tagNumber,
+                             String passengerID, String officerID,
+                             String reason, String status,
+                             java.sql.Timestamp reportDate,
+                             java.sql.Timestamp resolvedDate,
+                             String passengerContactNumber,
+                             String officerContactNumber,
+                             String officerName) {
         this.reportID = reportID;
         this.tagNumber = tagNumber;
         this.passengerID = passengerID;
@@ -60,6 +74,7 @@ public class LostBaggageReport {
         this.resolvedDate = resolvedDate;
         this.passengerContactNumber = passengerContactNumber;
         this.officerContactNumber = officerContactNumber;
+        this.officerName = officerName;
     }
 
     public String getReportID() { return reportID; }
@@ -72,4 +87,5 @@ public class LostBaggageReport {
     public java.sql.Timestamp getResolvedDate() { return resolvedDate; }
     public String getPassengerContactNumber() { return passengerContactNumber; }
     public String getOfficerContactNumber() { return officerContactNumber; }
+    public String getOfficerName() { return officerName; }
 }
