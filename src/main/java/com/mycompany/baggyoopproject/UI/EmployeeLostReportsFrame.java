@@ -36,8 +36,9 @@ public class EmployeeLostReportsFrame extends javax.swing.JFrame {
             allReports = new LostBaggageReportDAO().findAll();
             showFilteredReports();
         } catch (java.sql.SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load reports: " + ex.getMessage(),
-                    "Database error", JOptionPane.ERROR_MESSAGE);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }
 

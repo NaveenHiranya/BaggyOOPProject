@@ -190,7 +190,7 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                 flightModel.addElement(new FlightChoice(flight));
             }
         } catch (java.sql.SQLException ex) {
-            showLoadError("Could not load flights: " + ex.getMessage());
+            showLoadError();
         }
         FlightComboBox.setModel(flightModel);
         FlightComboBox.setSelectedIndex(0);
@@ -202,15 +202,16 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                 locationModel.addElement(new LocationChoice(location));
             }
         } catch (java.sql.SQLException ex) {
-            showLoadError("Could not load locations: " + ex.getMessage());
+            showLoadError();
         }
         LocationComboBox.setModel(locationModel);
         LocationComboBox.setSelectedIndex(0);
     }
 
-    private void showLoadError(String message) {
-        javax.swing.JOptionPane.showMessageDialog(this, message,
-                "Database error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    private void showLoadError() {
+        AlertFrame alert = new AlertFrame("Database error");
+        alert.setLocationRelativeTo(this);
+        alert.setVisible(true);
     }
 
     private static final class FlightChoice {
@@ -281,15 +282,15 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
             );
 
             if (dao.save(record)) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Tracking record saved: " + trackingID
-                );
+                AlertFrame alert = new AlertFrame("Tracking record saved: " + trackingID);
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
                 this.dispose();
             }
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }//GEN-LAST:event_UpdateBtnActionPerformed
 
@@ -308,9 +309,9 @@ public class UpdateBaggageForm extends javax.swing.JFrame {
                     : information);
             BaggageInfText.setCaretPosition(0);
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }//GEN-LAST:event_BaggageInfoAddBtnActionPerformed
 

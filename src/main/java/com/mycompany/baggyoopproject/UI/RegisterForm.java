@@ -255,10 +255,9 @@ public class RegisterForm extends javax.swing.JPanel {
                     if (auth.isAuthorized()) {
                         EmpAuthenticationVar = true;
 
-                        javax.swing.JOptionPane.showMessageDialog(
-                                mainFrame,
-                                "Employee authorization successful. Click Register again."
-                        );
+                        AlertFrame alert = new AlertFrame("Employee authorization successful. Click Register again.");
+                        alert.setLocationRelativeTo(mainFrame);
+                        alert.setVisible(true);
 
                     } else {
                         EmpAuthenticationVar = false;
@@ -372,9 +371,9 @@ public class RegisterForm extends javax.swing.JPanel {
 
             new PersonDAO().storePerson(person, passwordHash);
 
-            RegistrationSuccessFrame.show(this,
-                    "Account details saved",
-                    "Continue to complete the passenger or employee profile.");
+            AlertFrame alert = new AlertFrame("Account details saved");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
 
             if ("Passenger".equals(role)) {
                 mainFrame.showScreen("passengerRegister", person);
@@ -388,9 +387,11 @@ public class RegisterForm extends javax.swing.JPanel {
             javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
 
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            String errorName = "23000".equals(ex.getSQLState())
+                    ? "User already exists" : "Database error";
+            AlertFrame alert = new AlertFrame(errorName);
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }//GEN-LAST:event_RegisterBtnActionPerformed
 

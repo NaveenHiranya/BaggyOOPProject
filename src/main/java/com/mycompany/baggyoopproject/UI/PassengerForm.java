@@ -118,16 +118,16 @@ public class PassengerForm extends javax.swing.JPanel {
             );
 
             if (dao.savePassenger(passenger)) {
-                RegistrationSuccessFrame.show(this,
-                        "Passenger registered successfully",
-                        "The passenger profile was saved.");
+                AlertFrame alert = new AlertFrame("Passenger profile saved");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
 
             }
             mainFrame.showScreen("passengerdashboard", currentPerson, passenger);
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
     }//GEN-LAST:event_SubmitBtnActionPerformed
     }
 

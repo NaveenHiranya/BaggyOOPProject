@@ -207,9 +207,9 @@ public class LoginForm extends javax.swing.JPanel {
             javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
         }
         catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
 
     }//GEN-LAST:event_LoginBtnActionPerformed

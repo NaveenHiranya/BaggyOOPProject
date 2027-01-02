@@ -161,9 +161,9 @@ public class EmployeeAuthorization extends javax.swing.JFrame {
                         "Authorization failed", javax.swing.JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Could not verify authorization: " + ex.getMessage(),
-                    "Database error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         } finally {
             java.util.Arrays.fill(passwordChars, '\0');
         }

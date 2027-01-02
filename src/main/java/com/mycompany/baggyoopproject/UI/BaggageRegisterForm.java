@@ -182,7 +182,7 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
             LocationComboBox.setModel(locationModel);
             LocationComboBox.setSelectedIndex(0);
         } catch (java.sql.SQLException ex) {
-            showLoadError("Could not load locations: " + ex.getMessage());
+            showLoadError();
         }
 
         javax.swing.DefaultComboBoxModel<FlightChoice> flightModel =
@@ -195,13 +195,14 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
             FlightsComboBox.setModel(flightModel);
             FlightsComboBox.setSelectedIndex(0);
         } catch (java.sql.SQLException ex) {
-            showLoadError("Could not load flights: " + ex.getMessage());
+            showLoadError();
         }
     }
 
-    private void showLoadError(String message) {
-        javax.swing.JOptionPane.showMessageDialog(this, message,
-                "Database error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    private void showLoadError() {
+        AlertFrame alert = new AlertFrame("Database error");
+        alert.setLocationRelativeTo(this);
+        alert.setVisible(true);
     }
 
     private static final class LocationChoice {
@@ -297,10 +298,9 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
 
             if (dao.saveBaggage(baggage)) {
                 dao.saveBaggageFlights(tagNumber, selectedFlights);
-                RegistrationSuccessFrame.show(this,
-                        "Baggage registered successfully",
-                        "Save this tag number for baggage tracking.",
-                        "Baggage tag number", tagNumber);
+                AlertFrame alert = new AlertFrame("Baggage registered. Tag: " + tagNumber);
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
                 this.dispose();
             }
         } catch (NumberFormatException ex) {
@@ -308,12 +308,9 @@ public class BaggageRegisterForm extends javax.swing.JFrame {
                     this, "Enter a valid number for weight."
             );
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Could not save baggage: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }//GEN-LAST:event_SubmitBtnActionPerformed
 

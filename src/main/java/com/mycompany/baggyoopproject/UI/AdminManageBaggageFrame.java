@@ -57,8 +57,9 @@ public class AdminManageBaggageFrame extends javax.swing.JFrame {
                 });
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load baggage: " + ex.getMessage(),
-                    "Database error", JOptionPane.ERROR_MESSAGE);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }
 
@@ -78,12 +79,15 @@ public class AdminManageBaggageFrame extends javax.swing.JFrame {
         }
         try {
             if (new BaggageDAO().deleteBaggage(tagNumber)) {
+                AlertFrame alert = new AlertFrame("Baggage " + tagNumber + " removed");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
                 loadBaggage();
-                JOptionPane.showMessageDialog(this, "Baggage " + tagNumber + " was removed.");
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not remove baggage: " + ex.getMessage(),
-                    "Database error", JOptionPane.ERROR_MESSAGE);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }
 

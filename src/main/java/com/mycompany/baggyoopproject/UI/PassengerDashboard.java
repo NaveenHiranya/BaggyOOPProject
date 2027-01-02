@@ -78,12 +78,9 @@ public class PassengerDashboard extends javax.swing.JFrame {
             target.setText(history.toString());
 
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    dialogParent,
-                    "Could not load tracking history: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(dialogParent);
+            alert.setVisible(true);
         }
     }
 
@@ -192,17 +189,14 @@ public class PassengerDashboard extends javax.swing.JFrame {
             );
 
             if (dao.save(report)) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Report submitted. Report ID: " + reportID
-                );
+                AlertFrame alert = new AlertFrame("Report submitted. ID: " + reportID);
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
             }
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Could not submit report: " + ex.getMessage(),
-                    "Database error",
-                    javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }
 
@@ -231,15 +225,15 @@ public class PassengerDashboard extends javax.swing.JFrame {
 
         try {
             if (new BaggageDAO().deleteBaggage(bag.getTagNumber())) {
+                AlertFrame alert = new AlertFrame("Baggage removed");
+                alert.setLocationRelativeTo(dialogParent);
+                alert.setVisible(true);
                 afterRemoval.run();
-                javax.swing.JOptionPane.showMessageDialog(
-                        dialogParent, "Baggage removed."
-                );
             }
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    dialogParent, "Could not remove baggage: " + ex.getMessage()
-            );
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(dialogParent);
+            alert.setVisible(true);
         }
     }
 
@@ -339,9 +333,9 @@ public class PassengerDashboard extends javax.swing.JFrame {
                 showAllPannel.add(showAllButton);
             }
         } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Could not load baggage: " + ex.getMessage()
-            );
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
 
         showAllPannel.revalidate();

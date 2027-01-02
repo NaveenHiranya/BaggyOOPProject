@@ -40,8 +40,9 @@ public class EmployeeLostReportUpdateFrame extends javax.swing.JFrame {
                 model.addElement(new EmployeeChoice(employee));
             }
         } catch (java.sql.SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load employees: " + ex.getMessage(),
-                    "Database error", JOptionPane.ERROR_MESSAGE);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
         employeeComboBox.setModel(model);
     }
@@ -85,8 +86,9 @@ public class EmployeeLostReportUpdateFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "No report was updated.");
             }
         } catch (java.sql.SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Update failed: " + ex.getMessage(),
-                    "Database error", JOptionPane.ERROR_MESSAGE);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }
 

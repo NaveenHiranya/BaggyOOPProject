@@ -117,16 +117,16 @@ public class EmployeeForm extends javax.swing.JPanel {
                     = new Employee(employeeID, personID, roleName, shift);
 
             if (dao.saveEmployee(employee)) {
-                RegistrationSuccessFrame.show(this,
-                        "Employee registered successfully",
-                        "The employee profile was saved.");
+                AlertFrame alert = new AlertFrame("Employee profile saved");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
             }
 
             mainFrame.showScreen("Employeedashboard", currentPerson, employee);
         } catch (java.sql.SQLException ex) {
-            SystemErrorUI Error = new SystemErrorUI("DB001", "Seems like system Not responding, Try again layter");
-            Error.setLocationRelativeTo(this);
-            Error.setVisible(true);
+            AlertFrame alert = new AlertFrame("Database error");
+            alert.setLocationRelativeTo(this);
+            alert.setVisible(true);
         }
     }//GEN-LAST:event_SubmitBtnActionPerformed
 

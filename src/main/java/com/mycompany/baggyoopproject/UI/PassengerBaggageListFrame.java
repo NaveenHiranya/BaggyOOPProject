@@ -124,7 +124,7 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
                 cardsPanel.add(holder[0]);
             }
         } catch (java.sql.SQLException ex) {
-            showError("Could not load baggage: " + ex.getMessage());
+            showError("Database error");
         }
     }
 
@@ -151,7 +151,7 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
             }
             detailsArea.setText(history.toString());
         } catch (java.sql.SQLException ex) {
-            showError("Could not load tracking history: " + ex.getMessage());
+            showError("Database error");
         }
     }
 
@@ -182,6 +182,9 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
         }
         try {
             if (new BaggageDAO().deleteBaggage(bag.getTagNumber())) {
+                AlertFrame alert = new AlertFrame("Baggage removed");
+                alert.setLocationRelativeTo(this);
+                alert.setVisible(true);
                 cardsPanel.remove(card);
                 cardsPanel.revalidate();
                 cardsPanel.repaint();
@@ -189,10 +192,9 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
                 actionBar.removeAll();
                 actionBar.revalidate();
                 actionBar.repaint();
-                JOptionPane.showMessageDialog(this, "Baggage removed.");
             }
         } catch (java.sql.SQLException ex) {
-            showError("Could not remove baggage: " + ex.getMessage());
+            showError("Database error");
         }
     }
 
@@ -201,7 +203,9 @@ public class PassengerBaggageListFrame extends javax.swing.JFrame {
     }
 
     private void showError(String message) {
-        JOptionPane.showMessageDialog(this, message, "Baggage error", JOptionPane.ERROR_MESSAGE);
+        AlertFrame alert = new AlertFrame(message);
+        alert.setLocationRelativeTo(this);
+        alert.setVisible(true);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
